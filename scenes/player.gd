@@ -8,6 +8,7 @@ var acceleration : float = 10.0
 var _camera_input_direction := Vector2.ZERO
 @export_range(0.0, 1.0) var mouse_sensitivity := 0.25
 
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		_move_camera(event)

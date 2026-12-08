@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://ctm7crxmpjvqd"]
+
+[ext_resource type="Script" uid="uid://j2ttku4sp3pi" path="res://scenes/main_menu.gd" id="1_l6cm7"]
+
+[node name="MainMenu" type="Control" unique_id=676182604]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_l6cm7")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1250939422]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1293903629]
+layout_mode = 2
+
+[node name="PlayButton" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1310225281]
+layout_mode = 2
+text = "Play"
+
+[connection signal="pressed" from="PanelContainer/VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]

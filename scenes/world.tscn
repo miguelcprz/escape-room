@@ -1,10 +1,13 @@
 [gd_scene format=3 uid="uid://dxvhg3iuvcflr"]
 
+[ext_resource type="Script" uid="uid://d26ir14tdnimn" path="res://scenes/world.gd" id="1_qfnet"]
 [ext_resource type="Texture2D" uid="uid://bwompbnecbd5i" path="res://textures/floor_texture.png" id="1_rwgxs"]
 [ext_resource type="Texture2D" uid="uid://dseycfjv1o55w" path="res://textures/floor_texture_normal.png" id="2_4wyf3"]
 [ext_resource type="Script" uid="uid://c7x48x1v8j84u" path="res://scenes/player.gd" id="3_4wyf3"]
 [ext_resource type="Texture2D" uid="uid://ddu7jn6n2m64v" path="res://textures/wall_texture.png" id="3_71j4m"]
 [ext_resource type="Texture2D" uid="uid://cuv582ybixj7w" path="res://textures/wall_texture_normal.png" id="4_qfnet"]
+[ext_resource type="PackedScene" uid="uid://cfthqt080ama4" path="res://scenes/pause_menu.tscn" id="7_i7141"]
+[ext_resource type="Material" uid="uid://cc3vu1oms64fb" path="res://materials/highlight.tres" id="8_4mrxx"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gi2kc"]
 albedo_texture = ExtResource("1_rwgxs")
@@ -47,7 +50,14 @@ data = PackedVector3Array(-0.125, 1.25, 4, 0.125, 1.25, 4, -0.125, -1.25, 4, 0.1
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1dteq"]
 height = 1.8
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mb8qb"]
+albedo_texture = ExtResource("1_rwgxs")
+
+[sub_resource type="BoxMesh" id="BoxMesh_6qbq8"]
+material = SubResource("StandardMaterial3D_mb8qb")
+
 [node name="World" type="Node3D" unique_id=1383153721]
+script = ExtResource("1_qfnet")
 
 [node name="House" type="Node3D" parent="." unique_id=795088554]
 
@@ -115,3 +125,33 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43032956, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=672186204]
 shape = SubResource("CapsuleShape3D_1dteq")
+
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=1158024071]
+
+[node name="UI" type="Control" parent="UILayer" unique_id=1584428673]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Controls" type="Label" parent="UILayer/UI" unique_id=795690150]
+modulate = Color(1, 1, 1, 0.56078434)
+layout_mode = 0
+offset_left = 1028.0
+offset_top = 16.0
+offset_right = 1129.0
+offset_bottom = 39.0
+text = "menu (Enter)
+interagir (E)
+cancelar (Q)"
+
+[node name="PauseMenu" parent="UILayer" unique_id=756028545 instance=ExtResource("7_i7141")]
+visible = false
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1435940072]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2323849, 1.7662227)
+material_overlay = ExtResource("8_4mrxx")
+mesh = SubResource("BoxMesh_6qbq8")

@@ -2,25 +2,26 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cb30pfvo3qetw"
-path.s3tc="res://.godot/imported/caban_roof_texture.png-aef2e584a1c4bce220a77db14eb644b8.s3tc.ctex"
+uid="uid://c8es1x4rgiv8d"
+path.s3tc="res://.godot/imported/door_keyhole.png-ab234b3ab39a1d287faf31fef27b09fb.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "32f8f2c9c43f624dc35a1278acf3b0c2"
+"md5": "8ebb6ab6dc3661981631aea9cf76d426"
 }
 
 [deps]
 
-source_file="res://models/caban/caban_roof_texture.png"
-dest_files=["res://.godot/imported/caban_roof_texture.png-aef2e584a1c4bce220a77db14eb644b8.s3tc.ctex"]
+source_file="res://models/caban/door_keyhole.png"
+dest_files=["res://.godot/imported/door_keyhole.png-ab234b3ab39a1d287faf31fef27b09fb.s3tc.ctex"]
 
 [params]
 
 compress/mode=2
 compress/high_quality=false
+compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -29,6 +30,8 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
+mipmaps/preserve_alpha_test_coverage=false
+mipmaps/alpha_test_threshold=0.5
 roughness/mode=0
 roughness/src_normal=""
 process/channel_remap/red=0

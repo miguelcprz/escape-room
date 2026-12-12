@@ -1,13 +1,22 @@
-extends CharacterBody3D
+class_name Player extends CharacterBody3D
 
 @export var camera : Camera3D
+@export var camera_hold : Node3D
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 var move_speed : float = 3.0
 var acceleration : float = 10.0
 var _camera_input_direction := Vector2.ZERO
+var initial_cam_hold_transform : Transform3D
+var move_enabled : bool = true
+
 @export_range(0.0, 1.0) var mouse_sensitivity := 0.25
 
+@export_category("Gameplay Flags")
+@export var has_door_key : bool = false
+
+func _ready() -> void:
+	initial_cam_hold_transform = camera_hold.transform
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
@@ -17,7 +26,30 @@ func _physics_process(delta: float) -> void:
 	_move_player(delta)
 	_control_camera(delta)
 
+
+func disable_movement() -> void:
+	move_enabled = false
+
+func enable_movement() -> void:
+	move_enabled = true
+
+func zoom_camera(object: Node3D, zoomed_position: Vector3) -> void:
+	disable_movement()
+	var tween = create_tween()
+	tween.tween_property(camera_hold,"global_position",zoomed_position,0.3)
+	await tween.finished
+	camera_hold.look_at(object.global_position)
+	camera.rotation = Vector3.ZERO
+
+func reset_camera() -> void:
+	var tween = create_tween()
+	tween.tween_property(camera_hold,"transform",initial_cam_hold_transform,0.3)
+	enable_movement()
+
 func _move_player(delta:float) -> void:
+	if not move_enabled:
+		return
+		
 	var raw_input: Vector2 = Input.get_vector("left","right","forward","back")
 	var forward : Vector3 = camera.global_basis.z
 	var right : Vector3 = camera.global_basis.x
@@ -28,7 +60,9 @@ func _move_player(delta:float) -> void:
 	move_and_slide()
 
 func _move_camera(event:InputEvent) -> void:
-
+	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+		return
+		
 	var mouse_event = event as InputEventMouseMotion
 	_camera_input_direction = mouse_event.screen_relative * mouse_sensitivity
 

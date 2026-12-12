@@ -2,25 +2,26 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bq4k55yjyp47h"
-path.s3tc="res://.godot/imported/caban_wall_texture.png-21716b8b719670a8229ad2b32edd10a0.s3tc.ctex"
+uid="uid://cndpqmlya7pp4"
+path.s3tc="res://.godot/imported/cabin_wood_pillar_texture.png-f19074f1a5784ff3960d991de3b4117c.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "a6e0988699ffd9b49590cb644e48805a"
+"md5": "3cc03713ff085da1513c23d49156ba29"
 }
 
 [deps]
 
-source_file="res://models/caban/caban_wall_texture.png"
-dest_files=["res://.godot/imported/caban_wall_texture.png-21716b8b719670a8229ad2b32edd10a0.s3tc.ctex"]
+source_file="res://models/caban/cabin_wood_pillar_texture.png"
+dest_files=["res://.godot/imported/cabin_wood_pillar_texture.png-f19074f1a5784ff3960d991de3b4117c.s3tc.ctex"]
 
 [params]
 
 compress/mode=2
 compress/high_quality=false
+compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -29,6 +30,8 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
+mipmaps/preserve_alpha_test_coverage=false
+mipmaps/alpha_test_threshold=0.5
 roughness/mode=0
 roughness/src_normal=""
 process/channel_remap/red=0

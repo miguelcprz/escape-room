@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://2ii6j8lhexyt"
-path="res://.godot/imported/caban.glb-2eb61143df90f64ec72ce783dbe83896.scn"
+uid="uid://dt2hy63kb2gf3"
+path="res://.godot/imported/key.glb-5e66d91ff580846934a9de0da02bd67a.scn"
 
 [deps]
 
-source_file="res://models/caban/caban.glb"
-dest_files=["res://.godot/imported/caban.glb-2eb61143df90f64ec72ce783dbe83896.scn"]
+source_file="res://models/caban/key.glb"
+dest_files=["res://.godot/imported/key.glb-5e66d91ff580846934a9de0da02bd67a.scn"]
 
 [params]
 
@@ -17,6 +17,7 @@ nodes/root_type=""
 nodes/root_name=""
 nodes/root_script=null
 mesh_library/use_node_names_as_mesh_names=false
+mesh_library/create_categories_from_hierarchy=false
 array_mesh/deduplicate_surfaces=true
 nodes/apply_root_scale=true
 nodes/root_scale=1.0

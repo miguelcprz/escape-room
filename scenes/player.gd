@@ -9,6 +9,14 @@ var acceleration : float = 10.0
 var _camera_input_direction := Vector2.ZERO
 var initial_cam_hold_transform : Transform3D
 var move_enabled : bool = true
+var has_neck_pain : bool = true
+var lower_cam_clamp : float
+var high_cam_clamp : float
+
+const PAIN_HIGH_CLAMP = PI/10
+const PAIN_LOWER_CLAMP = -PI/10
+const NORMAL_HIGH_CLAMP = PI/3
+const NORMAL_LOWER_CLAMP = -PI/2.5
 
 @export_range(0.0, 1.0) var mouse_sensitivity := 0.25
 
@@ -17,6 +25,12 @@ var move_enabled : bool = true
 
 func _ready() -> void:
 	initial_cam_hold_transform = camera_hold.transform
+	high_cam_clamp = PAIN_HIGH_CLAMP
+	lower_cam_clamp = PAIN_LOWER_CLAMP
+
+func remove_neck_pain() -> void:
+	high_cam_clamp = NORMAL_HIGH_CLAMP
+	lower_cam_clamp = NORMAL_LOWER_CLAMP
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
@@ -68,6 +82,6 @@ func _move_camera(event:InputEvent) -> void:
 
 func _control_camera(delta: float) -> void:
 	camera.rotation.x += +_camera_input_direction.y * delta
-	camera.rotation.x = clamp(camera.rotation.x, -PI/10,PI/10.0)
+	camera.rotation.x = clamp(camera.rotation.x, lower_cam_clamp, high_cam_clamp)
 	camera.rotation.y -= _camera_input_direction.x * delta
 	_camera_input_direction = Vector2.ZERO

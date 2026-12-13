@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://c2spxse85sm0x"]
+
+[ext_resource type="Script" uid="uid://c6igkoljkgcly" path="res://minigame_assets/snowball.gd" id="1_gjroh"]
+[ext_resource type="Texture2D" uid="uid://dkjhdfl72gkrl" path="res://minigame_assets/minigame_characters.png" id="2_21amm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hwsak"]
+atlas = ExtResource("2_21amm")
+region = Rect2(79, 105, 5, 5)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_22ed1"]
+radius = 4.0
+
+[node name="Snowball" type="CharacterBody2D" unique_id=1695085836]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_gjroh")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1370014128]
+texture = SubResource("AtlasTexture_hwsak")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2039675909]
+shape = SubResource("CircleShape2D_22ed1")

@@ -12,16 +12,19 @@ var move_enabled : bool = true
 var has_neck_pain : bool = true
 var lower_cam_clamp : float
 var high_cam_clamp : float
+var is_camera_focus : bool = false
 
-const PAIN_HIGH_CLAMP = PI/10
+const PAIN_HIGH_CLAMP = PI/3
 const PAIN_LOWER_CLAMP = -PI/10
 const NORMAL_HIGH_CLAMP = PI/3
 const NORMAL_LOWER_CLAMP = -PI/2.5
+const FOCUS_Y_CLAMP = PI/3
 
 @export_range(0.0, 1.0) var mouse_sensitivity := 0.25
 
 @export_category("Gameplay Flags")
 @export var has_door_key : bool = false
+@export var has_hidden_handle : bool = false
 
 func _ready() -> void:
 	initial_cam_hold_transform = camera_hold.transform
@@ -54,11 +57,13 @@ func zoom_camera(object: Node3D, zoomed_position: Vector3) -> void:
 	await tween.finished
 	camera_hold.look_at(object.global_position)
 	camera.rotation = Vector3.ZERO
+	is_camera_focus = true
 
 func reset_camera() -> void:
 	var tween = create_tween()
 	tween.tween_property(camera_hold,"transform",initial_cam_hold_transform,0.3)
 	enable_movement()
+	is_camera_focus = false
 
 func _move_player(delta:float) -> void:
 	if not move_enabled:
@@ -84,4 +89,7 @@ func _control_camera(delta: float) -> void:
 	camera.rotation.x += +_camera_input_direction.y * delta
 	camera.rotation.x = clamp(camera.rotation.x, lower_cam_clamp, high_cam_clamp)
 	camera.rotation.y -= _camera_input_direction.x * delta
+	if is_camera_focus:
+		camera.rotation.y = clamp(camera.rotation.y,-FOCUS_Y_CLAMP,FOCUS_Y_CLAMP)
+	
 	_camera_input_direction = Vector2.ZERO

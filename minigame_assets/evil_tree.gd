@@ -1,0 +1,1 @@
+class_name EvilTree extends CharacterBody2D

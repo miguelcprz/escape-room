@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dh3vj17dei8bw"]
+
+[ext_resource type="Script" uid="uid://dyy4wtrnqf42m" path="res://minigame_assets/santa.gd" id="1_y1p0s"]
+[ext_resource type="Texture2D" uid="uid://dkjhdfl72gkrl" path="res://minigame_assets/minigame_characters.png" id="2_11w1e"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xbl1j"]
+atlas = ExtResource("2_11w1e")
+region = Rect2(61, 99, 23, 37)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_0dp5x"]
+load_path = "res://.godot/imported/minigame_characters.png-a7142fa7553ee5308cfe9b5cdd706642.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5iev5"]
+atlas = SubResource("CompressedTexture2D_0dp5x")
+region = Rect2(104, 98, 23.129883, 37)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qfvgk"]
+size = Vector2(22, 17)
+
+[node name="Santa" type="CharacterBody2D" unique_id=2106931451]
+script = ExtResource("1_y1p0s")
+
+[node name="NormalSprite" type="Sprite2D" parent="." unique_id=1931269406]
+texture = SubResource("AtlasTexture_xbl1j")
+
+[node name="HitSprite" type="Sprite2D" parent="." unique_id=1407121756]
+visible = false
+texture = SubResource("AtlasTexture_5iev5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=572729970]
+position = Vector2(-1, -1.5)
+shape = SubResource("RectangleShape2D_qfvgk")

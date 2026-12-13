@@ -9,6 +9,4 @@ func interact() -> void:
 	
 	if is_open == false:
 		door_anim.play("open")
-	
-	elif is_open == true:
-		door_anim.play_backwards("open")
+		player.has_door_key = false

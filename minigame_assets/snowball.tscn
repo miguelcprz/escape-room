@@ -11,7 +11,7 @@ region = Rect2(79, 105, 5, 5)
 radius = 4.0
 
 [node name="Snowball" type="CharacterBody2D" unique_id=1695085836]
-collision_layer = 2
+collision_layer = 4
 collision_mask = 0
 script = ExtResource("1_gjroh")
 

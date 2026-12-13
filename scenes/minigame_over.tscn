@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://pkcpkyk2qb42"]
+
+[ext_resource type="FontFile" uid="uid://dlgusjcopamwf" path="res://minigame_assets/Minecraftia-Regular-8px.ttf" id="1_4n8x7"]
+[ext_resource type="FontFile" uid="uid://dmq7rl2bkt2ko" path="res://minigame_assets/04B_03__.TTF" id="3_5kmhn"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ur4bi"]
+font = ExtResource("1_4n8x7")
+font_size = 13
+font_color = Color(1, 0, 0, 1)
+outline_size = 13
+
+[sub_resource type="LabelSettings" id="LabelSettings_xucm3"]
+font = ExtResource("3_5kmhn")
+
+[node name="MinigameOver" type="Node2D" unique_id=1345586768]
+texture_filter = 1
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1410705573]
+offset_right = 160.0
+offset_bottom = 144.0
+color = Color(0.25714034, 0.2535227, 0.3864515, 1)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=526304150]
+texture_filter = 1
+position = Vector2(80, 73)
+zoom = Vector2(7, 7)
+
+[node name="Label" type="Label" parent="." unique_id=1498543319]
+offset_left = 28.0
+offset_top = 4.0
+offset_right = 128.0
+offset_bottom = 32.0
+text = "GAME OVER"
+label_settings = SubResource("LabelSettings_ur4bi")
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=814588995]
+offset_left = 6.0
+offset_top = 27.0
+offset_right = 156.0
+offset_bottom = 143.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=1986394210]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=697690748]
+layout_mode = 2
+text = "NOEL"
+label_settings = SubResource("LabelSettings_xucm3")
+
+[node name="Label2" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=555219045]
+layout_mode = 2
+text = "RODOLFO"
+label_settings = SubResource("LabelSettings_xucm3")
+
+[node name="Label3" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=1390168562]
+layout_mode = 2
+text = "RAPOSA"
+label_settings = SubResource("LabelSettings_xucm3")
+
+[node name="Label4" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=654912601]
+layout_mode = 2
+text = "CUPIDO"
+label_settings = SubResource("LabelSettings_xucm3")
+
+[node name="Label5" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=1117929121]
+layout_mode = 2
+text = "COMETA"
+label_settings = SubResource("LabelSettings_xucm3")
+
+[node name="Label6" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=501604854]
+layout_mode = 2
+text = "BUDDY"
+label_settings = SubResource("LabelSettings_xucm3")
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="HBoxContainer" unique_id=993539197]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer2" unique_id=1952977152]
+layout_mode = 2
+text = "99820444"
+label_settings = SubResource("LabelSettings_xucm3")
+
+[node name="Label2" type="Label" parent="HBoxContainer/VBoxContainer2" unique_id=1239418227]
+layout_mode = 2
+text = "50667005"
+label_settings = SubResource("LabelSettings_xucm3")
+
+[node name="Label3" type="Label" parent="HBoxContainer/VBoxContainer2" unique_id=1485152438]
+layout_mode = 2
+text = "40722830"
+label_settings = SubResource("LabelSettings_xucm3")
+
+[node name="Label4" type="Label" parent="HBoxContainer/VBoxContainer2" unique_id=1888869619]
+layout_mode = 2
+text = "03018004"
+label_settings = SubResource("LabelSettings_xucm3")
+
+[node name="Label5" type="Label" parent="HBoxContainer/VBoxContainer2" unique_id=1548890205]
+layout_mode = 2
+text = "00650033"
+label_settings = SubResource("LabelSettings_xucm3")
+
+[node name="Label6" type="Label" parent="HBoxContainer/VBoxContainer2" unique_id=2124892963]
+layout_mode = 2
+text = "00545009"
+label_settings = SubResource("LabelSettings_xucm3")

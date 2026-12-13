@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://bertj5pc3hqrg"]
+
+[ext_resource type="Script" uid="uid://dbgwd02k510u1" path="res://minigame_assets/evil_tree.gd" id="1_a7t8i"]
+[ext_resource type="Texture2D" uid="uid://dkjhdfl72gkrl" path="res://minigame_assets/minigame_characters.png" id="2_btjla"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_22ed1"]
+atlas = ExtResource("2_btjla")
+region = Rect2(106, 35, 28, 29)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_22ed1"]
+load_path = "res://.godot/imported/minigame_characters.png-a7142fa7553ee5308cfe9b5cdd706642.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0dp5x"]
+atlas = SubResource("CompressedTexture2D_22ed1")
+region = Rect2(69, 36, 28, 29)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0dp5x"]
+size = Vector2(23, 9)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a7t8i"]
+size = Vector2(24, 23)
+
+[node name="EvilTree" type="CharacterBody2D" unique_id=1755351363 groups=["evil_tree"]]
+texture_filter = 1
+script = ExtResource("1_a7t8i")
+
+[node name="NormalSprite" type="Sprite2D" parent="." unique_id=715813651]
+texture = SubResource("AtlasTexture_22ed1")
+
+[node name="HitSprite" type="Sprite2D" parent="." unique_id=1857714113]
+visible = false
+texture = SubResource("AtlasTexture_0dp5x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=717700354]
+position = Vector2(-0.5, -0.5)
+shape = SubResource("RectangleShape2D_0dp5x")
+
+[node name="HitBox" type="Area2D" parent="." unique_id=1981888731]
+collision_layer = 32
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=850180589]
+position = Vector2(0, -2.5)
+shape = SubResource("RectangleShape2D_a7t8i")
+
+[connection signal="body_entered" from="HitBox" to="." method="_on_hit_box_body_entered"]

@@ -1,63 +1,58 @@
 [gd_scene format=3 uid="uid://drj34w5sdqiml"]
 
-[ext_resource type="Script" uid="uid://dyy4wtrnqf42m" path="res://minigame_assets/santa.gd" id="1_hwsak"]
-[ext_resource type="Texture2D" uid="uid://dkjhdfl72gkrl" path="res://minigame_assets/minigame_characters.png" id="2_22ed1"]
-[ext_resource type="Script" uid="uid://dbgwd02k510u1" path="res://minigame_assets/evil_tree.gd" id="3_22ed1"]
+[ext_resource type="Script" uid="uid://dbghossb1wu1j" path="res://minigame_assets/minigame.gd" id="1_22ed1"]
+[ext_resource type="PackedScene" uid="uid://dh3vj17dei8bw" path="res://minigame_assets/santa.tscn" id="2_0dp5x"]
+[ext_resource type="FontFile" uid="uid://dmq7rl2bkt2ko" path="res://minigame_assets/04B_03__.TTF" id="3_22ed1"]
+[ext_resource type="PackedScene" uid="uid://pkcpkyk2qb42" path="res://scenes/minigame_over.tscn" id="4_0dp5x"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_xbl1j"]
-atlas = ExtResource("2_22ed1")
-region = Rect2(61, 99, 23, 37)
+[sub_resource type="LabelSettings" id="LabelSettings_y1p0s"]
+font = ExtResource("3_22ed1")
+font_size = 8
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_0dp5x"]
-load_path = "res://.godot/imported/minigame_characters.png-a7142fa7553ee5308cfe9b5cdd706642.ctex"
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_eo1xk"]
+normal = Vector2(1, 0)
+distance = 4.0
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_5iev5"]
-atlas = SubResource("CompressedTexture2D_0dp5x")
-region = Rect2(104, 98, 23.129883, 37)
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_18clu"]
+normal = Vector2(-1, 0)
+distance = -160.0
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_qfvgk"]
-size = Vector2(22, 31)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_22ed1"]
-atlas = ExtResource("2_22ed1")
-region = Rect2(106, 35, 28, 29)
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_22ed1"]
-load_path = "res://.godot/imported/minigame_characters.png-a7142fa7553ee5308cfe9b5cdd706642.ctex"
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_0dp5x"]
-atlas = SubResource("CompressedTexture2D_22ed1")
-region = Rect2(69, 36, 28, 29)
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_4wdv8"]
+distance = -144.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0dp5x"]
-size = Vector2(23, 9)
+size = Vector2(170, 5)
 
 [node name="Minigame" type="Node2D" unique_id=1345586768]
 texture_filter = 1
+script = ExtResource("1_22ed1")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1410705573]
 offset_right = 160.0
 offset_bottom = 144.0
 color = Color(0.25714034, 0.2535227, 0.3864515, 1)
 
-[node name="Santa" type="CharacterBody2D" parent="." unique_id=1463232484]
+[node name="Santa" parent="." unique_id=2106931451 instance=ExtResource("2_0dp5x")]
 position = Vector2(81, 111)
-script = ExtResource("1_hwsak")
-
-[node name="NormalSprite" type="Sprite2D" parent="Santa" unique_id=1400541739]
-texture = SubResource("AtlasTexture_xbl1j")
-
-[node name="HitSprite" type="Sprite2D" parent="Santa" unique_id=831957005]
-visible = false
-texture = SubResource("AtlasTexture_5iev5")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Santa" unique_id=85760617]
-position = Vector2(-1, 2.5)
-shape = SubResource("RectangleShape2D_qfvgk")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=526304150]
+texture_filter = 1
 position = Vector2(80, 73)
-zoom = Vector2(7, 7)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=868747390]
+follow_viewport_enabled = true
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer" unique_id=98183038]
+texture_filter = 1
+offset_left = 89.0
+offset_top = 3.0
+offset_right = 156.0
+offset_bottom = 26.0
+text = "SCORE 00000000"
+label_settings = SubResource("LabelSettings_y1p0s")
+
+[node name="MinigameOver" parent="CanvasLayer" unique_id=1324069934 instance=ExtResource("4_0dp5x")]
+visible = false
 
 [node name="SpawnPos1" type="Marker2D" parent="." unique_id=2105600833]
 position = Vector2(19, 5)
@@ -68,16 +63,28 @@ position = Vector2(79, 5)
 [node name="SpawnPos3" type="Marker2D" parent="." unique_id=1548591798]
 position = Vector2(136, 5)
 
-[node name="EvilTree" type="CharacterBody2D" parent="." unique_id=194553692]
-script = ExtResource("3_22ed1")
+[node name="EvilTreeSpawnTimer" type="Timer" parent="." unique_id=1439218036]
+autostart = true
 
-[node name="NormalSprite" type="Sprite2D" parent="EvilTree" unique_id=518481938]
-texture = SubResource("AtlasTexture_22ed1")
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=592750222]
 
-[node name="HitSprite" type="Sprite2D" parent="EvilTree" unique_id=2120249345]
-visible = false
-texture = SubResource("AtlasTexture_0dp5x")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1187872333]
+shape = SubResource("WorldBoundaryShape2D_eo1xk")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="EvilTree" unique_id=1170184069]
-position = Vector2(-0.5, -0.5)
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=230859013]
+shape = SubResource("WorldBoundaryShape2D_18clu")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=13114712]
+shape = SubResource("WorldBoundaryShape2D_4wdv8")
+
+[node name="MinigameOverArea" type="Area2D" parent="." unique_id=2108457604]
+position = Vector2(0, 131)
+collision_layer = 0
+collision_mask = 32
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MinigameOverArea" unique_id=1374832640]
+position = Vector2(75, 7.5)
 shape = SubResource("RectangleShape2D_0dp5x")
+
+[connection signal="timeout" from="EvilTreeSpawnTimer" to="." method="_on_evil_tree_spawn_timer_timeout"]
+[connection signal="area_entered" from="MinigameOverArea" to="." method="_on_minigame_over_area_area_entered"]

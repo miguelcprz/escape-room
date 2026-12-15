@@ -5433,7 +5433,6 @@ text_box = NodePath("../../UILayer/UI/TextBox")
 
 [node name="PainAnimTimer" type="Timer" parent="Player/TextManager" unique_id=599904708]
 wait_time = 30.0
-autostart = true
 
 [node name="PainTexts" type="Node" parent="Player/TextManager" unique_id=1458083056]
 
@@ -7278,9 +7277,10 @@ autoplay = &"intro"
 
 [node name="MainMenuCanvas" type="CanvasLayer" parent="." unique_id=558779042]
 
-[node name="MainMenu" parent="MainMenuCanvas" unique_id=676182604 node_paths=PackedStringArray("player_camera", "player") instance=ExtResource("87_xgy6y")]
+[node name="MainMenu" parent="MainMenuCanvas" unique_id=676182604 node_paths=PackedStringArray("player_camera", "player", "pain_timer") instance=ExtResource("87_xgy6y")]
 player_camera = NodePath("../../Player/CameraHold/Camera3D")
 player = NodePath("../../Player")
+pain_timer = NodePath("../../Player/TextManager/PainAnimTimer")
 
 [node name="EndGameArea" type="Area3D" parent="." unique_id=851978890]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2068.4)

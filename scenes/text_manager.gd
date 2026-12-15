@@ -14,6 +14,9 @@ var is_playing_text : bool = false
 
 enum voices {DOOR,SEEN_IT,OLD_PUNK,WHAT,RELIEF}
 
+var current_pain_voice : Voice
+var current_event_voice : Voice
+
 func _on_pain_anim_timer_timeout() -> void:
 	if not MenuManager.is_in_game:
 		return
@@ -25,30 +28,44 @@ func _on_pain_anim_timer_timeout() -> void:
 		return
 	
 	pain_anim.play("pain")
-	var voice : Voice = pain_texts.get_children().pick_random()
-	text_box.text = voice.text
+	current_pain_voice = pain_texts.get_children().pick_random()
+	text_box.text = current_pain_voice.text
 	text_box.show()
-	voice.finished.connect(text_box.hide,4)
-	voice.play()
+	current_event_voice.finished.connect(text_box.hide,4)
+	current_pain_voice.play()
 
 func play_voice(voice: voices) -> void:
-	var this_voice : Voice
+	if current_pain_voice:
+		current_pain_voice.stop()
+	
+	if current_event_voice:
+		if current_event_voice.playing:
+			await current_event_voice.finished
+	
+	is_playing_text = true
+
 	match voice:
 		voices.DOOR:
-			this_voice = door_note_voice
+			current_event_voice = door_note_voice
 		voices.SEEN_IT:
-			this_voice = ive_seen_it_before_voice
+			current_event_voice = ive_seen_it_before_voice
 		voices.OLD_PUNK:
-			this_voice = velho_sacana_voice
+			current_event_voice = velho_sacana_voice
 		voices.WHAT:
-			this_voice = what_voice
+			current_event_voice = what_voice
 		voices.RELIEF:
-			this_voice = pain_releaf_voice
+			current_event_voice = pain_releaf_voice
 			relief_anim.play("relief")
 	
 	text_box.show()
-	text_box.text = this_voice.text
-	this_voice.finished.connect(func():is_playing_text = false;text_box.hide(),4)
-	this_voice.play()
+	text_box.text = current_event_voice.text
+	current_event_voice.finished.connect(
+		func():
+			is_playing_text = false
+			text_box.hide()
+			current_event_voice = null
+			,4)
+
+	current_event_voice.play()
 	
 	

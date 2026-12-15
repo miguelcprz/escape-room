@@ -15,6 +15,9 @@ var is_playing_text : bool = false
 enum voices {DOOR,SEEN_IT,OLD_PUNK,WHAT,RELIEF}
 
 func _on_pain_anim_timer_timeout() -> void:
+	if not MenuManager.is_in_game:
+		return
+		
 	if is_playing_text:
 		return
 	

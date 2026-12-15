@@ -1,4 +1,4 @@
-extends InteractableBody
+class_name Sled extends InteractableBody
 @onready var sled_cam_look_at: Marker3D = $SledCamLookAt
 @onready var sled_cam_pos: Marker3D = $SledCamPos
 @onready var coll_1: CollisionShape3D = $CollisionShape3D2

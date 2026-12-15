@@ -1,6 +1,17 @@
 [gd_scene format=3 uid="uid://ctm7crxmpjvqd"]
 
 [ext_resource type="Script" uid="uid://j2ttku4sp3pi" path="res://scenes/main_menu.gd" id="1_l6cm7"]
+[ext_resource type="PackedScene" uid="uid://rlbrbj3u3t2r" path="res://ui/volume_slider.tscn" id="2_bqqt6"]
+[ext_resource type="Texture2D" uid="uid://cis7r8085djnq" path="res://ui/logo.png" id="3_wu84c"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xgy6y"]
+content_margin_left = 20.0
+content_margin_top = 20.0
+content_margin_right = 20.0
+content_margin_bottom = 20.0
+bg_color = Color(0.5504356, 0, 0.039434873, 0.75686276)
+border_width_bottom = 5
+border_color = Color(0.27, 0, 0, 1)
 
 [node name="MainMenu" type="Control" unique_id=676182604]
 layout_mode = 3
@@ -18,14 +29,52 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
+offset_left = -126.0
+offset_top = 100.0
+offset_right = 125.0
+offset_bottom = 265.0
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_xgy6y")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1293903629]
 layout_mode = 2
+theme_override_constants/separation = 41
+alignment = 1
 
 [node name="PlayButton" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1310225281]
 layout_mode = 2
-text = "Play"
+text = "JOGAR"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=345776285]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer/VBoxContainer" unique_id=435833357]
+layout_mode = 2
+text = "volume"
+horizontal_alignment = 1
+
+[node name="VolumeSlider" parent="PanelContainer/VBoxContainer/VBoxContainer" unique_id=457898370 instance=ExtResource("2_bqqt6")]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=678739729]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -105.0
+offset_top = -298.0
+offset_right = 114.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("3_wu84c")
 
 [connection signal="pressed" from="PanelContainer/VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]

@@ -1,6 +1,7 @@
 class_name Player extends CharacterBody3D
 
 @export var text_manager : TextManager
+@export var player_anim : AnimationPlayer
 
 const GIFT_01 = preload("uid://fhvsrvsy6sp7")
 const GIFT_02 = preload("uid://bes2662pv4d0p")
@@ -20,7 +21,8 @@ var move_speed : float = 3.0
 var acceleration : float = 10.0
 var _camera_input_direction := Vector2.ZERO
 var initial_cam_hold_transform : Transform3D
-var move_enabled : bool = true
+@export var move_enabled : bool = false
+@export var move_camera_enabled : bool = false
 var has_neck_pain : bool = true
 var lower_cam_clamp : float
 var high_cam_clamp : float
@@ -52,6 +54,9 @@ func remove_neck_pain() -> void:
 	text_manager.play_voice(TextManager.voices.RELIEF)
 
 func _unhandled_input(event: InputEvent) -> void:
+	if not MenuManager.is_in_game:
+		return
+		
 	if event is InputEventMouseMotion:
 		_move_camera(event)
 	
@@ -62,6 +67,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		new_gift.launch(camera.global_basis.z)
 
 func _physics_process(delta: float) -> void:
+	if not MenuManager.is_in_game:
+		return
+		
 	_move_player(delta)
 	_control_camera(delta)
 
@@ -101,7 +109,7 @@ func _move_player(delta:float) -> void:
 	move_and_slide()
 
 func _move_camera(event:InputEvent) -> void:
-	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED or not move_camera_enabled:
 		return
 		
 	var mouse_event = event as InputEventMouseMotion

@@ -86,6 +86,8 @@
 [ext_resource type="AudioStream" uid="uid://dsxisxjiyjp2j" path="res://audio/chair.mp3" id="78_c15v2"]
 [ext_resource type="AudioStream" uid="uid://du6c1liklei1e" path="res://audio/videogame_tap.mp3" id="79_oexs8"]
 [ext_resource type="AudioStream" uid="uid://gw27425yncf1" path="res://audio/soundscape.mp3" id="86_grmox"]
+[ext_resource type="PackedScene" uid="uid://ctm7crxmpjvqd" path="res://scenes/main_menu.tscn" id="87_xgy6y"]
+[ext_resource type="Script" uid="uid://dhsvdq7jikama" path="res://interactables/end_game_area.gd" id="88_kvmu4"]
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_1dteq"]
 
@@ -100,6 +102,177 @@ size = Vector2(50, 50)
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1dteq"]
 radius = 0.19384766
 height = 1.8
+
+[sub_resource type="Animation" id="Animation_kvmu4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../UILayer/UI/Blackout:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../UILayer/UI/Blackout:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.86219263, 3.0089476, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:move_enabled")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".:move_camera_enabled")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../UILayer/UI/Crosshair:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_5p8eo"]
+resource_name = "intro"
+length = 4.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../UILayer/UI/Blackout:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../UILayer/UI/Blackout:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 2, 4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.86219263, 3.0089476, 0), Vector3(0.86219263, 3.0089476, 0), Vector3(0, 3.0089476, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:move_enabled")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".:move_camera_enabled")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../UILayer/UI/Crosshair:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/6/type = "method"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../UILayer/PainVignette/PainAnim")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(3.9333334),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"pain", -1, 1.0, false],
+"method": &"play"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gny1c"]
+_data = {
+&"RESET": SubResource("Animation_kvmu4"),
+&"intro": SubResource("Animation_5p8eo")
+}
 
 [sub_resource type="Animation" id="Animation_iexy4"]
 length = 0.001
@@ -5163,6 +5336,47 @@ size = Vector3(1.9362793, 1, 1.8752441)
 [sub_resource type="BoxShape3D" id="BoxShape3D_npbic"]
 size = Vector3(1.8139038, 1.2680035, 4.984131)
 
+[sub_resource type="Animation" id="Animation_grmox"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.17163807, 2.2229993, 0.03226417)]
+}
+
+[sub_resource type="Animation" id="Animation_xgy6y"]
+resource_name = "intro"
+length = 20.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 10, 20),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.17163807, 2.2229993, 0.03226417), Vector3(-0.17163812, 3.1112897, 0.032264173), Vector3(-0.17163807, 2.2229993, 0.03226417)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kvmu4"]
+_data = {
+&"RESET": SubResource("Animation_grmox"),
+&"intro": SubResource("Animation_xgy6y")
+}
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cqjtd"]
+size = Vector3(50, 50, 1)
+
 [node name="World" type="Node3D" unique_id=1383153721]
 script = ExtResource("1_qfnet")
 
@@ -5183,10 +5397,11 @@ mesh = SubResource("PlaneMesh_6qbq8")
 [node name="door" type="Node3D" parent="WorldFloor" unique_id=943309458]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8403387, 0, -2.181944)
 
-[node name="Player" type="CharacterBody3D" parent="." unique_id=1071571239 node_paths=PackedStringArray("text_manager", "world", "camera", "camera_hold") groups=["player"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1191479, 1.0071642, 0.42415047)
+[node name="Player" type="CharacterBody3D" parent="." unique_id=1071571239 node_paths=PackedStringArray("text_manager", "player_anim", "world", "camera", "camera_hold") groups=["player"]]
+transform = Transform3D(-0.99121547, 0.10041849, 0.086069055, 0, 0.65077424, -0.75927126, -0.13225639, -0.7526015, -0.6450575, -0.1191479, 1.0821552, -0.89233685)
 script = ExtResource("3_4wyf3")
 text_manager = NodePath("TextManager")
+player_anim = NodePath("PlayerAnim")
 world = NodePath("..")
 camera = NodePath("CameraHold/Camera3D")
 camera_hold = NodePath("CameraHold")
@@ -5285,6 +5500,9 @@ script = ExtResource("7_h3odw")
 text = "Huumm... ãh?"
 metadata/_custom_type_script = "uid://cohijs3ed5msg"
 
+[node name="PlayerAnim" type="AnimationPlayer" parent="Player" unique_id=1280902861]
+libraries/ = SubResource("AnimationLibrary_gny1c")
+
 [node name="UILayer" type="CanvasLayer" parent="." unique_id=1158024071]
 
 [node name="PainVignette" type="TextureRect" parent="UILayer" unique_id=1418881327]
@@ -5308,6 +5526,16 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
+[node name="Blackout" type="ColorRect" parent="UILayer/UI" unique_id=368239764]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
 [node name="Controls" type="Label" parent="UILayer/UI" unique_id=795690150]
 modulate = Color(1, 1, 1, 0.56078434)
 layout_mode = 0
@@ -5320,6 +5548,7 @@ interagir (E)
 cancelar (Q)"
 
 [node name="Crosshair" type="Label" parent="UILayer/UI" unique_id=1354213423]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -7039,4 +7268,26 @@ stream = ExtResource("86_grmox")
 autoplay = true
 bus = &"Soundscape"
 
+[node name="IntroCamera" type="Camera3D" parent="." unique_id=2100244308]
+transform = Transform3D(-0.61100155, -0.116090745, 0.783071, 0.031784568, 0.9847936, 0.17079659, -0.7909909, 0.12924658, -0.5980206, 0.43396997, 1.4623042, -0.8626461)
+current = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="IntroCamera" unique_id=382199973]
+libraries/ = SubResource("AnimationLibrary_kvmu4")
+autoplay = &"intro"
+
+[node name="MainMenuCanvas" type="CanvasLayer" parent="." unique_id=558779042]
+
+[node name="MainMenu" parent="MainMenuCanvas" unique_id=676182604 node_paths=PackedStringArray("player_camera", "player") instance=ExtResource("87_xgy6y")]
+player_camera = NodePath("../../Player/CameraHold/Camera3D")
+player = NodePath("../../Player")
+
+[node name="EndGameArea" type="Area3D" parent="." unique_id=851978890]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2068.4)
+script = ExtResource("88_kvmu4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EndGameArea" unique_id=1574471959]
+shape = SubResource("BoxShape3D_cqjtd")
+
 [connection signal="timeout" from="Player/TextManager/PainAnimTimer" to="Player/TextManager" method="_on_pain_anim_timer_timeout"]
+[connection signal="body_entered" from="EndGameArea" to="EndGameArea" method="_on_body_entered"]

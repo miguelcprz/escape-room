@@ -11,13 +11,17 @@ config_version=5
 [application]
 
 config/name="Escape Room"
-run/main_scene="uid://ctm7crxmpjvqd"
+run/main_scene="uid://dxvhg3iuvcflr"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [audio]
 
 buses/default_bus_layout="uid://dqivcm64j8xgo"
+
+[autoload]
+
+MenuManager="*uid://bvctq0al2mmxl"
 
 [display]
 

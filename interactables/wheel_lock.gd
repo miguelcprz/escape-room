@@ -1,7 +1,8 @@
 extends MeshInstance3D
 @onready var floor_cabinet_anim: AnimationPlayer = $"../FloorCabinetAnim"
-
+@export var player : Player
 @export var wheel_protection : WheelProtection
+@onready var lock_open_sound: AudioStreamPlayer3D = $LockOpenSound
 
 @export var first_wheel : CodeWheel
 @export var second_wheel : CodeWheel
@@ -25,4 +26,7 @@ func check_combination() -> void:
 	third_wheel.current_pos == third_num and\
 	fourth_wheel.current_pos == fourth_num:
 		floor_cabinet_anim.play("open")
+		lock_open_sound.play()
 		wheel_protection.is_open = true
+		await get_tree().create_timer(1.0,false).timeout
+		player.text_manager.play_voice(TextManager.voices.OLD_PUNK)

@@ -10,6 +10,10 @@ extends MeshInstance3D
 @export var flyer_right_door : InteractableBody
 
 @onready var drawer_cab_right_door_anim: AnimationPlayer = $DrawerCabRightDoorAnim
+@onready var open_drawer_cab_right_door: AudioStreamPlayer3D = $OpenDrawerCabRightDoor
+
+
+var has_opened : bool = false
 
 func _ready() -> void:
 	left_door.is_open_changed.connect(check_solution)
@@ -21,6 +25,9 @@ func _ready() -> void:
 	flyer_right_door.is_open_changed.connect(check_solution)
 	
 func check_solution() -> void:
+	if has_opened:
+		return
+		
 	if left_door.is_open and\
 	top_left_drawer.is_open and\
 	not bottom_left_drawer.is_open and\
@@ -28,4 +35,6 @@ func check_solution() -> void:
 	bottom_right_drawer.is_open and\
 	flyer_left_door.is_open and\
 	not flyer_right_door.is_open:
+		has_opened = true
+		open_drawer_cab_right_door.play()
 		drawer_cab_right_door_anim.play("open")

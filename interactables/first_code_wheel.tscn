@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dfkfjfhto7r50" path="res://interactables/code_wheel.gd" id="1_632vw"]
 [ext_resource type="Script" uid="uid://bnl31cne70bnt" path="res://interactables/interactable_mesh.gd" id="2_632vw"]
+[ext_resource type="AudioStream" uid="uid://cglwub1mxim45" path="res://audio/selection_single.wav" id="3_umdcw"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sqdu0"]
 resource_name = "Material.016"
@@ -87,3 +88,8 @@ metadata/_custom_type_script = "uid://bnl31cne70bnt"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2078309411]
 transform = Transform3D(1, 0, 0, 0, 0.9999859, -0.0053169136, 0, 0.0053169136, 0.9999859, -0.021533966, 0.009869099, -0.008820772)
 shape = SubResource("ConcavePolygonShape3D_ctatt")
+
+[node name="WheelSound" type="AudioStreamPlayer3D" parent="." unique_id=1879900240]
+stream = ExtResource("3_umdcw")
+pitch_scale = 3.0
+bus = &"SFX"

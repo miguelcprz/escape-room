@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bes2662pv4d0p"]
+
+[ext_resource type="Script" uid="uid://d38m3ntxhe1t7" path="res://interactables/Gift.gd" id="1_25612"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e6ckp"]
+size = Vector3(0.14074707, 0.18774414, 0.38061523)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gi7mx"]
+albedo_color = Color(0.45882353, 0, 0.5764706, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_25612"]
+material = SubResource("StandardMaterial3D_gi7mx")
+size = Vector3(0.15, 0.2, 0.4)
+
+[node name="Gift02" type="RigidBody3D" unique_id=982453828]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_25612")
+metadata/_custom_type_script = "uid://d38m3ntxhe1t7"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1383241638]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004579067, 0.00037288666, 0.012329102)
+shape = SubResource("BoxShape3D_e6ckp")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1548860236]
+mesh = SubResource("BoxMesh_25612")

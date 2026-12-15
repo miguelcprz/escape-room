@@ -1,0 +1,57 @@
+[gd_scene format=4 uid="uid://fhvsrvsy6sp7"]
+
+[ext_resource type="Script" uid="uid://d38m3ntxhe1t7" path="res://interactables/Gift.gd" id="1_wcqhj"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0cmum"]
+resource_name = "Material.038"
+cull_mode = 2
+albedo_color = Color(0.4990887, 0.90633965, 0.1631452, 1)
+roughness = 0.5
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_ekmnd"]
+_surfaces = [{
+"aabb": AABB(-0.24712458, -0.16668224, -0.22843812, 0.49424917, 0.3333645, 0.45687625),
+"format": 34896613377,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEAAgABAAQABAABAAMAAgAFAAAABQADAAAAAgAEAAYAAgAGAAUABAADAAcABgAEAAcABQAHAAMABgAHAAUA"),
+"name": "Material.038",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("//8AAP//AAD/////AAAAAP//AAAAAAAA////////AAAAAP//AAAAAAAAAAD//wAAAAAAAAAAAAAAAP////8AAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_i678g"]
+resource_name = "treno_Cube_092"
+_surfaces = [{
+"aabb": AABB(-0.24712458, -0.16668224, -0.22843812, 0.49424917, 0.3333645, 0.45687625),
+"attribute_data": PackedByteArray("/1////+f/7//X/+//5////9f/7//n/9//1//f/+f/7//X/9//5//P/9f/z//n/9//1//P/+fAAD/XwAA/5//P/8f/3//X/8//x//P/9f/3//n/9//9//P/+f/z//3/9/"),
+"format": 34896613399,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
+"material": SubResource("StandardMaterial3D_0cmum"),
+"name": "Material.038",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("//8AAP//qir/////AACqKv//AAAAAKoq////////qir//wAAAAAAAAAA//8AAAAAAAAAAAAAAAD/////AAAAAAAAAAAAAKoqAAD/////qioAAAAA//+qKgAA//8AAKoqAAAAAP///z//////////P///AAD///8/AAD//////z///wAAAAAAAAAAAAD//wAA//8AAP//AAAAAAAAAAAAAAAA//8AAP8//////////z8AAP//////P/////8AAP8/qiqqKqoqqiqqKqoqqiqqKv+//7//v/+//7//v/+//79U1VTVVNVU1VTVVNVU1VTV//////////////////////9//z//f/8//3//P/9//z////9/////f////3////9/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_ekmnd")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e6ckp"]
+size = Vector3(0.5041504, 0.2668457, 0.38061523)
+
+[node name="Gift01" type="RigidBody3D" unique_id=982453828]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_wcqhj")
+metadata/_custom_type_script = "uid://d38m3ntxhe1t7"
+
+[node name="Cube_085" type="MeshInstance3D" parent="." unique_id=2093200952]
+mesh = SubResource("ArrayMesh_i678g")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1383241638]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.003294468, 0.0064764023, 0.012329102)
+shape = SubResource("BoxShape3D_e6ckp")

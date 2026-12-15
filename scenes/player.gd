@@ -1,5 +1,17 @@
 class_name Player extends CharacterBody3D
 
+@export var text_manager : TextManager
+
+const GIFT_01 = preload("uid://fhvsrvsy6sp7")
+const GIFT_02 = preload("uid://bes2662pv4d0p")
+const GIFT_03 = preload("res://interactables/gift_03.tscn")
+const GIFT_04 = preload("res://interactables/gift_04.tscn")
+const GIFT_05 = preload("res://interactables/gift_05.tscn")
+
+const GIFTS = [GIFT_01,GIFT_02,GIFT_03,GIFT_04,GIFT_05]
+
+@export var world : Node3D
+
 @export var camera : Camera3D
 @export var camera_hold : Node3D
 const SPEED = 5.0
@@ -13,6 +25,8 @@ var has_neck_pain : bool = true
 var lower_cam_clamp : float
 var high_cam_clamp : float
 var is_camera_focus : bool = false
+var is_in_sled : bool = false
+
 
 const PAIN_HIGH_CLAMP = PI/3
 const PAIN_LOWER_CLAMP = -PI/10
@@ -34,10 +48,18 @@ func _ready() -> void:
 func remove_neck_pain() -> void:
 	high_cam_clamp = NORMAL_HIGH_CLAMP
 	lower_cam_clamp = NORMAL_LOWER_CLAMP
+	has_neck_pain = false
+	text_manager.play_voice(TextManager.voices.RELIEF)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		_move_camera(event)
+	
+	if is_in_sled and event.is_action_pressed("interact"):
+		var new_gift: Gift = GIFTS.pick_random().instantiate()
+		world.add_child(new_gift)
+		new_gift.global_position = camera.global_position
+		new_gift.launch(camera.global_basis.z)
 
 func _physics_process(delta: float) -> void:
 	_move_player(delta)

@@ -15,6 +15,10 @@ run/main_scene="uid://ctm7crxmpjvqd"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[audio]
+
+buses/default_bus_layout="uid://dqivcm64j8xgo"
+
 [display]
 
 window/size/viewport_width=1920

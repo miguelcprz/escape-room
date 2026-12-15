@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://hcbr1gam6aaq"]
+
+[ext_resource type="Script" uid="uid://d38m3ntxhe1t7" path="res://interactables/Gift.gd" id="1_j11qx"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e6ckp"]
+size = Vector3(0.14074707, 0.28381348, 0.38061523)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ymy70"]
+albedo_color = Color(1, 0.44313726, 0, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_sv0rr"]
+material = SubResource("StandardMaterial3D_ymy70")
+radius = 0.119628906
+height = 0.48049927
+
+[node name="Gift04" type="RigidBody3D" unique_id=982453828]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_j11qx")
+metadata/_custom_type_script = "uid://d38m3ntxhe1t7"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1383241638]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004579067, 0.037299156, 0.012329102)
+shape = SubResource("BoxShape3D_e6ckp")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1548860236]
+mesh = SubResource("CapsuleMesh_sv0rr")

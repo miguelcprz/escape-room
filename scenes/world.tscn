@@ -28,6 +28,7 @@
 [ext_resource type="Texture2D" uid="uid://c63m1g60ta1sk" path="res://models/caban/voador_floor_texture.png" id="15_dss4m"]
 [ext_resource type="Texture2D" uid="uid://cdrxqugcsinat" path="res://models/caban/door_rough_plank_texture.png" id="15_pm21f"]
 [ext_resource type="Texture2D" uid="uid://br8mlkkbv1pjj" path="res://models/caban/door_floor_texture.png" id="16_2lf6f"]
+[ext_resource type="AudioStream" uid="uid://c36sqrgv0xynq" path="res://audio/intro_text.mp3" id="16_5p8eo"]
 [ext_resource type="Script" uid="uid://cnv30b3grlwmi" path="res://interactables/door.gd" id="16_7t5mc"]
 [ext_resource type="Texture2D" uid="uid://bc3vhcl5etefj" path="res://textures/wheel_lock_clue.png" id="16_18clu"]
 [ext_resource type="Texture2D" uid="uid://c8es1x4rgiv8d" path="res://models/caban/door_keyhole.png" id="17_7iits"]
@@ -177,10 +178,46 @@ tracks/5/keys = {
 "update": 1,
 "values": [false]
 }
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("PlayerAnim/FirstText:playing")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("../UILayer/UI/TextBox:text")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [""]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("../UILayer/UI/TextBox:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
 [sub_resource type="Animation" id="Animation_5p8eo"]
 resource_name = "intro"
-length = 4.0
+length = 20.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -212,10 +249,10 @@ tracks/2/path = NodePath(".:rotation")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 2, 4),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 2, 4, 4.7, 6.1, 7.7, 9, 9.999164, 10.753199, 16.8, 19.733334),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(0.86219263, 3.0089476, 0), Vector3(0.86219263, 3.0089476, 0), Vector3(0, 3.0089476, 0)]
+"values": [Vector3(0.86219263, 3.0089476, 0), Vector3(0.86219263, 3.0089476, 0), Vector3(0, 3.0089476, 0), Vector3(0, 3.0089476, 0), Vector3(0, 3.8397243, 0), Vector3(0, 2.7925267, 0), Vector3(0, 3.1415927, 0), Vector3(-0.2617994, 3.1415927, 0), Vector3(0, 3.1415927, 0), Vector3(0, 3.1415927, 0), Vector3(0, 5.2359877, 0)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -224,7 +261,7 @@ tracks/3/path = NodePath(".:move_enabled")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 4),
+"times": PackedFloat32Array(0, 20),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [false, true]
@@ -236,7 +273,7 @@ tracks/4/path = NodePath(".:move_camera_enabled")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 4),
+"times": PackedFloat32Array(0, 20),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [false, true]
@@ -248,7 +285,7 @@ tracks/5/path = NodePath("../UILayer/UI/Crosshair:visible")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"times": PackedFloat32Array(0, 4),
+"times": PackedFloat32Array(0, 20),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [false, true]
@@ -260,12 +297,51 @@ tracks/6/path = NodePath("../UILayer/PainVignette/PainAnim")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
-"times": PackedFloat32Array(3.9333334),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(10, 12.266666),
+"transitions": PackedFloat32Array(1, 1),
 "values": [{
 "args": [&"pain", -1, 1.0, false],
 "method": &"play"
+}, {
+"args": [&"pain", -1, 1.0, false],
+"method": &"play"
 }]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("PlayerAnim/FirstText:playing")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 1.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("../UILayer/UI/TextBox:text")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 2.3333333, 5.278247, 6.5568285, 7.8026257, 10.064732, 14.031612, 17.211674, 19.604918),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": ["", "(bocejo)", "ãh?", "mas onde é que eu tô?", "aah, de novo não...", "e o meu pescoço tá doendo demais!", "hum, eu preciso dar um jeito de sair daqui...", "vamos começar... pela porta(?)", ""]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("../UILayer/UI/TextBox:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 1.8686961, 19.86719),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_gny1c"]
@@ -5398,7 +5474,7 @@ mesh = SubResource("PlaneMesh_6qbq8")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8403387, 0, -2.181944)
 
 [node name="Player" type="CharacterBody3D" parent="." unique_id=1071571239 node_paths=PackedStringArray("text_manager", "player_anim", "world", "camera", "camera_hold") groups=["player"]]
-transform = Transform3D(-0.99121547, 0.10041849, 0.086069055, 0, 0.65077424, -0.75927126, -0.13225639, -0.7526015, -0.6450575, -0.1191479, 1.0821552, -0.89233685)
+transform = Transform3D(-0.9912154, 0.10041849, 0.086069055, 0, 0.65077424, -0.75927126, -0.13225639, -0.7526015, -0.6450575, -0.1191479, 1.0821552, -0.89233685)
 script = ExtResource("3_4wyf3")
 text_manager = NodePath("TextManager")
 player_anim = NodePath("PlayerAnim")
@@ -5502,6 +5578,10 @@ metadata/_custom_type_script = "uid://cohijs3ed5msg"
 [node name="PlayerAnim" type="AnimationPlayer" parent="Player" unique_id=1280902861]
 libraries/ = SubResource("AnimationLibrary_gny1c")
 
+[node name="FirstText" type="AudioStreamPlayer" parent="Player/PlayerAnim" unique_id=777682626]
+stream = ExtResource("16_5p8eo")
+bus = &"Voice"
+
 [node name="UILayer" type="CanvasLayer" parent="." unique_id=1158024071]
 
 [node name="PainVignette" type="TextureRect" parent="UILayer" unique_id=1418881327]
@@ -5588,7 +5668,6 @@ script = ExtResource("8_luhhm")
 metadata/_custom_type_script = "uid://b5md4hk0q6xrc"
 
 [node name="TextBox" type="Label" parent="UILayer/UI" unique_id=462785511]
-visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -6179,7 +6258,7 @@ shape = SubResource("SphereShape3D_luhhm")
 [node name="ScrewSound" type="AudioStreamPlayer3D" parent="Bed/FrontRightFoot/HiddenHandle" unique_id=686339195]
 stream = ExtResource("58_n78cu")
 volume_db = -10.0
-max_db = -5.0
+max_db = 0.0
 
 [node name="BackLeftFoot" type="MeshInstance3D" parent="Bed" unique_id=747231041]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.004506111, 0.6326734, 0.005060196)

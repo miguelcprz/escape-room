@@ -31,7 +31,7 @@ func _on_pain_anim_timer_timeout() -> void:
 	current_pain_voice = pain_texts.get_children().pick_random()
 	text_box.text = current_pain_voice.text
 	text_box.show()
-	current_event_voice.finished.connect(text_box.hide,4)
+	current_pain_voice.finished.connect(text_box.hide,4)
 	current_pain_voice.play()
 
 func play_voice(voice: voices) -> void:

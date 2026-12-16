@@ -32,16 +32,23 @@
 [ext_resource type="Script" uid="uid://cnv30b3grlwmi" path="res://interactables/door.gd" id="16_7t5mc"]
 [ext_resource type="Texture2D" uid="uid://bc3vhcl5etefj" path="res://textures/wheel_lock_clue.png" id="16_18clu"]
 [ext_resource type="Texture2D" uid="uid://c8es1x4rgiv8d" path="res://models/caban/door_keyhole.png" id="17_7iits"]
+[ext_resource type="AudioStream" uid="uid://cj8ssc44ebn2r" path="res://audio/inside_steps/step_1.wav" id="17_ufs10"]
 [ext_resource type="Texture2D" uid="uid://dhxkhu4bl6ulm" path="res://models/caban/floor_cabinet_furniture_texture.png" id="18_7iits"]
+[ext_resource type="AudioStream" uid="uid://c202r4pbecy4h" path="res://audio/inside_steps/step_2.wav" id="18_h5nhj"]
 [ext_resource type="Script" uid="uid://ba3kbpiy5jjhn" path="res://interactables/wheel_lock.gd" id="18_kpybi"]
 [ext_resource type="PackedScene" uid="uid://bvx5j8o8qvma8" path="res://interactables/first_code_wheel.tscn" id="18_oo54l"]
 [ext_resource type="Texture2D" uid="uid://bj3fp63rfx72s" path="res://textures/door_message.png" id="19_3l05q"]
 [ext_resource type="Script" uid="uid://nw1cthautkgy" path="res://interactables/wheel_lock_protection.gd" id="19_7iits"]
 [ext_resource type="Script" uid="uid://lsev7meqwns8" path="res://interactables/door_key.gd" id="19_pm21f"]
+[ext_resource type="AudioStream" uid="uid://ckfsrsbvcbxj6" path="res://audio/inside_steps/step_3.wav" id="19_q6do4"]
 [ext_resource type="Texture2D" uid="uid://da611c1xhu8u8" path="res://textures/furniture_texture.png" id="20_2lf6f"]
+[ext_resource type="AudioStream" uid="uid://bsfxv3oxcxgo3" path="res://audio/inside_steps/step_4.wav" id="20_pb8sg"]
+[ext_resource type="AudioStream" uid="uid://ed7nixyekvrv" path="res://audio/inside_steps/step_5.wav" id="21_ce70q"]
 [ext_resource type="Script" uid="uid://c8fe1npash27o" path="res://interactables/pill.gd" id="21_ctatt"]
 [ext_resource type="Texture2D" uid="uid://diuc4tsw7qu7h" path="res://ui/relief_vignette.png" id="22_40xph"]
+[ext_resource type="AudioStream" uid="uid://bs16o6ickv1pl" path="res://audio/inside_steps/step_6.wav" id="22_odf6h"]
 [ext_resource type="Script" uid="uid://b0qojmcr471v1" path="res://interactables/rug.gd" id="22_xgqkh"]
+[ext_resource type="Script" uid="uid://dh3qrqiinedlt" path="res://audio/inside_steps.gd" id="23_mu18u"]
 [ext_resource type="Texture2D" uid="uid://biov2cnvxtj3i" path="res://textures/rug_texture.png" id="23_munwf"]
 [ext_resource type="Texture2D" uid="uid://i0aabe8urdv8" path="res://models/bed_sheets_texture.png" id="26_37qwj"]
 [ext_resource type="Texture2D" uid="uid://cpeexgr27ud7e" path="res://textures/santa_message.png" id="26_d46x8"]
@@ -329,7 +336,7 @@ tracks/8/keys = {
 "times": PackedFloat32Array(0, 2.3333333, 5.278247, 6.5568285, 7.8026257, 10.064732, 14.031612, 17.211674, 19.604918),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": ["", "(bocejo)", "ãh?", "mas onde é que eu tô?", "aah, de novo não...", "e o meu pescoço tá doendo demais!", "hum, eu preciso dar um jeito de sair daqui...", "vamos começar... pela porta(?)", ""]
+"values": ["", "(bocejo)", "ãh?", "mas onde é que eu tô?", "aah, de novo não...", "e o meu pescoço tá doendo demais!", "hum, eu preciso dar um jeito de sair daqui...", "vamos começar... pela porta (?)", ""]
 }
 tracks/9/type = "value"
 tracks/9/imported = false
@@ -349,6 +356,15 @@ _data = {
 &"RESET": SubResource("Animation_kvmu4"),
 &"intro": SubResource("Animation_5p8eo")
 }
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_cqjtd"]
+streams_count = 6
+stream_0/stream = ExtResource("17_ufs10")
+stream_1/stream = ExtResource("18_h5nhj")
+stream_2/stream = ExtResource("19_q6do4")
+stream_3/stream = ExtResource("20_pb8sg")
+stream_4/stream = ExtResource("21_ce70q")
+stream_5/stream = ExtResource("22_odf6h")
 
 [sub_resource type="Animation" id="Animation_iexy4"]
 length = 0.001
@@ -2296,6 +2312,9 @@ albedo_texture = ExtResource("20_2lf6f")
 [sub_resource type="BoxMesh" id="BoxMesh_7iits"]
 material = SubResource("StandardMaterial3D_pm21f")
 size = Vector3(5.265625, 0.55944824, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7b7y8"]
+size = Vector3(4.2776947, 0.91308594, 4.418213)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ctatt"]
 albedo_color = Color(0.079718284, 0.037323847, 0.0035245516, 1)
@@ -5582,6 +5601,24 @@ libraries/ = SubResource("AnimationLibrary_gny1c")
 stream = ExtResource("16_5p8eo")
 bus = &"Voice"
 
+[node name="CabinRay" type="RayCast3D" parent="Player" unique_id=1204701563]
+target_position = Vector3(0, -2, 0)
+collision_mask = 256
+collide_with_areas = true
+collide_with_bodies = false
+
+[node name="InsideSteps" type="AudioStreamPlayer" parent="Player" unique_id=1858443145 node_paths=PackedStringArray("player", "ray")]
+stream = SubResource("AudioStreamRandomizer_cqjtd")
+bus = &"SFX"
+playback_type = 2
+script = ExtResource("23_mu18u")
+player = NodePath("..")
+ray = NodePath("../CabinRay")
+
+[node name="Timer" type="Timer" parent="Player/InsideSteps" unique_id=226504891]
+wait_time = 0.5
+one_shot = true
+
 [node name="UILayer" type="CanvasLayer" parent="." unique_id=1158024071]
 
 [node name="PainVignette" type="TextureRect" parent="UILayer" unique_id=1418881327]
@@ -6197,6 +6234,14 @@ mesh = SubResource("BoxMesh_7iits")
 [node name="FakeFloorRight" type="MeshInstance3D" parent="cabin" unique_id=1197813087]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.2394328, -0.2524928, -0.008630991)
 mesh = SubResource("BoxMesh_7iits")
+
+[node name="InsideArea" type="Area3D" parent="cabin" unique_id=296584994]
+collision_layer = 256
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="cabin/InsideArea" unique_id=2085722149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08982086, -0.04345703, 0.037719727)
+shape = SubResource("BoxShape3D_7b7y8")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=408232112]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4428407, 0.0043857396, 1.0921873)

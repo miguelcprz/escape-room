@@ -12,6 +12,13 @@ albedo_color = Color(0.45882353, 0, 0.5764706, 1)
 material = SubResource("StandardMaterial3D_gi7mx")
 size = Vector3(0.15, 0.2, 0.4)
 
+[sub_resource type="Curve" id="Curve_25612"]
+_data = [Vector2(0, 0.99319726), 0.0, -1.68254, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_gi7mx"]
+colors = PackedColorArray(0.9080024, 0.52474844, 3.85046e-07, 1, 1, 1, 1, 1)
+
 [node name="Gift02" type="RigidBody3D" unique_id=982453828]
 collision_layer = 2
 collision_mask = 0
@@ -24,3 +31,11 @@ shape = SubResource("BoxShape3D_e6ckp")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1548860236]
 mesh = SubResource("BoxMesh_25612")
+
+[node name="Trail3D" type="Trail3D" parent="." unique_id=1223016280]
+cast_shadow = 0
+custom_aabb = AABB(-0.2, -0.2, -0.2, 0.4, 0.4, 0.4)
+width = 0.2
+width_curve = SubResource("Curve_25612")
+color_gradient = SubResource("Gradient_gi7mx")
+mesh_alignment = 0

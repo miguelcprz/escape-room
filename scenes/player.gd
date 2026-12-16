@@ -1,5 +1,5 @@
 class_name Player extends CharacterBody3D
-
+@export var woosh_sound : AudioStreamPlayer
 @export var text_manager : TextManager
 @export var player_anim : AnimationPlayer
 
@@ -15,9 +15,7 @@ const GIFTS = [GIFT_01,GIFT_02,GIFT_03,GIFT_04,GIFT_05]
 
 @export var camera : Camera3D
 @export var camera_hold : Node3D
-const SPEED = 5.0
-const JUMP_VELOCITY = 4.5
-var move_speed : float = 3.0
+var move_speed : float = 1.5
 var acceleration : float = 10.0
 var _camera_input_direction := Vector2.ZERO
 var initial_cam_hold_transform : Transform3D
@@ -65,6 +63,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		world.add_child(new_gift)
 		new_gift.global_position = camera.global_position
 		new_gift.launch(camera.global_basis.z)
+		woosh_sound.play()
 
 func _physics_process(delta: float) -> void:
 	if not MenuManager.is_in_game:
@@ -116,7 +115,7 @@ func _move_camera(event:InputEvent) -> void:
 	_camera_input_direction = mouse_event.screen_relative * mouse_sensitivity
 
 func _control_camera(delta: float) -> void:
-	camera.rotation.x += +_camera_input_direction.y * delta
+	camera.rotation.x -= +_camera_input_direction.y * delta
 	camera.rotation.x = clamp(camera.rotation.x, lower_cam_clamp, high_cam_clamp)
 	camera.rotation.y -= _camera_input_direction.x * delta
 	if is_camera_focus:

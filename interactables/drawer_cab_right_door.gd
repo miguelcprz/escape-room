@@ -5,6 +5,7 @@ extends MeshInstance3D
 @export var bottom_left_drawer : DrawerCabBody
 @export var top_right_drawer : DrawerCabBody
 @export var bottom_right_drawer : DrawerCabBody
+@onready var pill_coll: CollisionShape3D = $"../../PillsContainer/Pill/PillColl"
 
 @export var flyer_left_door : InteractableBody
 @export var flyer_right_door : InteractableBody
@@ -38,3 +39,4 @@ func check_solution() -> void:
 		has_opened = true
 		open_drawer_cab_right_door.play()
 		drawer_cab_right_door_anim.play("open")
+		pill_coll.disabled = false

@@ -1,5 +1,7 @@
 extends InteractableBody
 @onready var left_door_handle: Node3D = $DoorLeftMesh/LeftDoorHandle
+@onready var screw_in: AudioStreamPlayer3D = $ScrewIn
+
 @export var is_open : bool = false:
 	set(value):
 		is_open = value
@@ -18,6 +20,7 @@ var handle_in : bool = false:
 		if value == true:
 			left_door_handle.show()
 			handle_in = value
+			screw_in.play()
 
 func interact() -> void:
 	if not handle_in and not player.has_hidden_handle:

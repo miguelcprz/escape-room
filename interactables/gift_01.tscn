@@ -43,6 +43,13 @@ shadow_mesh = SubResource("ArrayMesh_ekmnd")
 [sub_resource type="BoxShape3D" id="BoxShape3D_e6ckp"]
 size = Vector3(0.5041504, 0.2668457, 0.38061523)
 
+[sub_resource type="Curve" id="Curve_umdcw"]
+_data = [Vector2(0, 0.99319726), 0.0, -1.68254, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_r8ikf"]
+colors = PackedColorArray(0.9080024, 0.52474844, 3.85046e-07, 1, 1, 1, 1, 1)
+
 [node name="Gift01" type="RigidBody3D" unique_id=982453828]
 collision_layer = 2
 collision_mask = 0
@@ -55,3 +62,11 @@ mesh = SubResource("ArrayMesh_i678g")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1383241638]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.003294468, 0.0064764023, 0.012329102)
 shape = SubResource("BoxShape3D_e6ckp")
+
+[node name="Trail3D" type="Trail3D" parent="." unique_id=1738642483]
+cast_shadow = 0
+custom_aabb = AABB(-0.5, -0.5, -0.5, 1, 1, 1)
+width = 0.5
+width_curve = SubResource("Curve_umdcw")
+color_gradient = SubResource("Gradient_r8ikf")
+mesh_alignment = 0

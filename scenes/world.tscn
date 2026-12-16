@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d26ir14tdnimn" path="res://scenes/world.gd" id="1_qfnet"]
 [ext_resource type="Script" uid="uid://c7x48x1v8j84u" path="res://scenes/player.gd" id="3_4wyf3"]
+[ext_resource type="Script" uid="uid://cig8n6c4rj7um" path="res://player/camera.gd" id="4_wui3h"]
 [ext_resource type="Texture2D" uid="uid://b07arxt1tvdp" path="res://ui/pain_vignette.png" id="5_iexy4"]
 [ext_resource type="Script" uid="uid://yjj1x1y2gy3d" path="res://scenes/text_manager.gd" id="5_npbic"]
 [ext_resource type="Texture2D" uid="uid://tu07t2db6ndv" path="res://ui/items_icons/door_key_icon.png" id="5_pm21f"]
@@ -50,15 +51,23 @@
 [ext_resource type="Script" uid="uid://b0qojmcr471v1" path="res://interactables/rug.gd" id="22_xgqkh"]
 [ext_resource type="Script" uid="uid://dh3qrqiinedlt" path="res://audio/inside_steps.gd" id="23_mu18u"]
 [ext_resource type="Texture2D" uid="uid://biov2cnvxtj3i" path="res://textures/rug_texture.png" id="23_munwf"]
+[ext_resource type="AudioStream" uid="uid://bt5b128c1p2ts" path="res://audio/snow_steps/snow_1.wav" id="24_7b7y8"]
+[ext_resource type="AudioStream" uid="uid://20i7xo1yqeoi" path="res://audio/snow_steps/snow_2.wav" id="25_wui3h"]
 [ext_resource type="Texture2D" uid="uid://i0aabe8urdv8" path="res://models/bed_sheets_texture.png" id="26_37qwj"]
 [ext_resource type="Texture2D" uid="uid://cpeexgr27ud7e" path="res://textures/santa_message.png" id="26_d46x8"]
+[ext_resource type="AudioStream" uid="uid://d1xkcvyerwjeb" path="res://audio/snow_steps/snow_3.wav" id="26_qetcs"]
 [ext_resource type="AudioStream" uid="uid://7f5jmqwiradk" path="res://audio/open_cabinet_door.mp3" id="27_dyafi"]
+[ext_resource type="AudioStream" uid="uid://cq7hj15jaymem" path="res://audio/snow_steps/snow_4.wav" id="27_gw1vw"]
 [ext_resource type="Texture2D" uid="uid://cpddet5ka5wb4" path="res://models/bed_furniture_texture.png" id="27_navra"]
 [ext_resource type="AudioStream" uid="uid://dw7elcn3thf7l" path="res://audio/close_cabinet_door.mp3" id="28_r5yoc"]
+[ext_resource type="AudioStream" uid="uid://dgkiwxrjralin" path="res://audio/snow_steps/snow_5.wav" id="28_xiw03"]
 [ext_resource type="Texture2D" uid="uid://bbt4th7fy6lke" path="res://textures/screw_texture.png" id="29_fh13f"]
+[ext_resource type="AudioStream" uid="uid://bnvg28bytc0dd" path="res://audio/snow_steps/snow_6.wav" id="29_xullu"]
 [ext_resource type="Script" uid="uid://b384posx86xfk" path="res://interactables/hidden_handle.gd" id="30_luhhm"]
+[ext_resource type="Script" uid="uid://dw3h8hnq6txpv" path="res://audio/snow_steps.gd" id="30_pwx6t"]
 [ext_resource type="Texture2D" uid="uid://2cwlddqvvedc" path="res://models/caban/cabin_wall_texture.png" id="31_e68xj"]
 [ext_resource type="Texture2D" uid="uid://cndpqmlya7pp4" path="res://models/caban/cabin_wood_pillar_texture.png" id="32_5hglh"]
+[ext_resource type="AudioStream" uid="uid://0k7bvfgdkrvo" path="res://audio/woosh.wav" id="32_qetcs"]
 [ext_resource type="Texture2D" uid="uid://ccto8ln6teyrk" path="res://models/drawer_cabinet_furniture_texture.png" id="33_4kbfs"]
 [ext_resource type="Texture2D" uid="uid://b5o0cuxxpcjma" path="res://models/caban/cabin_floor_texture.png" id="33_qg546"]
 [ext_resource type="Texture2D" uid="uid://bc7x6xs7n8yup" path="res://models/drawer_cabinet_floor_texture.png" id="34_f17e3"]
@@ -106,6 +115,68 @@ uv1_scale = Vector3(2.56, 2.56, 2.56)
 [sub_resource type="PlaneMesh" id="PlaneMesh_6qbq8"]
 material = SubResource("StandardMaterial3D_mb8qb")
 size = Vector2(50, 50)
+
+[sub_resource type="Animation" id="Animation_qetcs"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:h_offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:v_offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_gw1vw"]
+resource_name = "camera_shake"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:h_offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.02, 0.0, -0.02, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:v_offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.06, 0.0, 0.06, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xiw03"]
+_data = {
+&"RESET": SubResource("Animation_qetcs"),
+&"camera_shake": SubResource("Animation_gw1vw")
+}
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1dteq"]
 radius = 0.19384766
@@ -259,7 +330,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0, 2, 4, 4.7, 6.1, 7.7, 9, 9.999164, 10.753199, 16.8, 19.733334),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(0.86219263, 3.0089476, 0), Vector3(0.86219263, 3.0089476, 0), Vector3(0, 3.0089476, 0), Vector3(0, 3.0089476, 0), Vector3(0, 3.8397243, 0), Vector3(0, 2.7925267, 0), Vector3(0, 3.1415927, 0), Vector3(-0.2617994, 3.1415927, 0), Vector3(0, 3.1415927, 0), Vector3(0, 3.1415927, 0), Vector3(0, 5.2359877, 0)]
+"values": [Vector3(0.86219263, 3.0089476, 0), Vector3(0.86219263, 3.0089476, 0), Vector3(0, 3.0089476, 0), Vector3(0, 3.0089476, 0), Vector3(0, 3.403392, 0), Vector3(0, 2.9670596, 0), Vector3(0, 3.1415927, 0), Vector3(-0.2617994, 3.1415927, 0), Vector3(0, 3.1415927, 0), Vector3(0, 3.1415927, 0), Vector3(0, 5.2359877, 0)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -350,6 +421,23 @@ tracks/9/keys = {
 "update": 1,
 "values": [false, true, false]
 }
+tracks/10/type = "method"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("CameraHold/Camera3D/CameraShake")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(16.8, 19.8),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [&"camera_shake", -1, 1.0, false],
+"method": &"play"
+}, {
+"args": [false],
+"method": &"stop"
+}]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_gny1c"]
 _data = {
@@ -365,6 +453,22 @@ stream_2/stream = ExtResource("19_q6do4")
 stream_3/stream = ExtResource("20_pb8sg")
 stream_4/stream = ExtResource("21_ce70q")
 stream_5/stream = ExtResource("22_odf6h")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ufs10"]
+streams_count = 6
+stream_0/stream = ExtResource("24_7b7y8")
+stream_1/stream = ExtResource("25_wui3h")
+stream_2/stream = ExtResource("26_qetcs")
+stream_3/stream = ExtResource("27_gw1vw")
+stream_4/stream = ExtResource("28_xiw03")
+stream_5/stream = ExtResource("29_xullu")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_a7erj"]
+playback_mode = 1
+random_pitch = 1.1892071
+random_volume_offset_db = 2.0
+streams_count = 1
+stream_0/stream = ExtResource("32_qetcs")
 
 [sub_resource type="Animation" id="Animation_iexy4"]
 length = 0.001
@@ -2314,7 +2418,7 @@ material = SubResource("StandardMaterial3D_pm21f")
 size = Vector3(5.265625, 0.55944824, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7b7y8"]
-size = Vector3(4.2776947, 0.91308594, 4.418213)
+size = Vector3(4.2776947, 0.91308594, 5.100708)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ctatt"]
 albedo_color = Color(0.079718284, 0.037323847, 0.0035245516, 1)
@@ -4238,9 +4342,9 @@ material = SubResource("StandardMaterial3D_pk4qd")
 radius = 0.005
 height = 0.02
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_cqjtd"]
-radius = 0.005
-height = 0.02
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_qetcs"]
+height = 0.075239256
+radius = 0.020996094
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8s3lu"]
 resource_name = "Material.025"
@@ -5476,6 +5580,7 @@ size = Vector3(50, 50, 1)
 script = ExtResource("1_qfnet")
 
 [node name="WorldFloor" type="StaticBody3D" parent="." unique_id=1794617844]
+collision_layer = 8
 metadata/_edit_lock_ = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="WorldFloor" unique_id=2138534663]
@@ -5492,9 +5597,10 @@ mesh = SubResource("PlaneMesh_6qbq8")
 [node name="door" type="Node3D" parent="WorldFloor" unique_id=943309458]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8403387, 0, -2.181944)
 
-[node name="Player" type="CharacterBody3D" parent="." unique_id=1071571239 node_paths=PackedStringArray("text_manager", "player_anim", "world", "camera", "camera_hold") groups=["player"]]
+[node name="Player" type="CharacterBody3D" parent="." unique_id=1071571239 node_paths=PackedStringArray("woosh_sound", "text_manager", "player_anim", "world", "camera", "camera_hold") groups=["player"]]
 transform = Transform3D(-0.9912154, 0.10041849, 0.086069055, 0, 0.65077424, -0.75927126, -0.13225639, -0.7526015, -0.6450575, -0.1191479, 1.0821552, -0.89233685)
 script = ExtResource("3_4wyf3")
+woosh_sound = NodePath("Woosh")
 text_manager = NodePath("TextManager")
 player_anim = NodePath("PlayerAnim")
 world = NodePath("..")
@@ -5504,7 +5610,9 @@ camera_hold = NodePath("CameraHold")
 [node name="CameraHold" type="Node3D" parent="Player" unique_id=2012546367]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5413877, 0)
 
-[node name="Camera3D" type="Camera3D" parent="Player/CameraHold" unique_id=630980513]
+[node name="Camera3D" type="Camera3D" parent="Player/CameraHold" unique_id=630980513 node_paths=PackedStringArray("player")]
+script = ExtResource("4_wui3h")
+player = NodePath("../..")
 
 [node name="Detector" type="RayCast3D" parent="Player/CameraHold/Camera3D" unique_id=2098967598]
 target_position = Vector3(0, 0, -1.8)
@@ -5515,6 +5623,9 @@ metadata/_custom_type_script = "uid://8a2h1h004vnw"
 [node name="AudioListener3D" type="AudioListener3D" parent="Player/CameraHold/Camera3D" unique_id=1608013855]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5413877, 0)
 current = true
+
+[node name="CameraShake" type="AnimationPlayer" parent="Player/CameraHold/Camera3D" unique_id=1380958211]
+libraries/ = SubResource("AnimationLibrary_xiw03")
 
 [node name="PlayerShape" type="CollisionShape3D" parent="Player" unique_id=672186204]
 shape = SubResource("CapsuleShape3D_1dteq")
@@ -5599,6 +5710,7 @@ libraries/ = SubResource("AnimationLibrary_gny1c")
 
 [node name="FirstText" type="AudioStreamPlayer" parent="Player/PlayerAnim" unique_id=777682626]
 stream = ExtResource("16_5p8eo")
+volume_db = -5.0
 bus = &"Voice"
 
 [node name="CabinRay" type="RayCast3D" parent="Player" unique_id=1204701563]
@@ -5609,6 +5721,7 @@ collide_with_bodies = false
 
 [node name="InsideSteps" type="AudioStreamPlayer" parent="Player" unique_id=1858443145 node_paths=PackedStringArray("player", "ray")]
 stream = SubResource("AudioStreamRandomizer_cqjtd")
+volume_db = -18.0
 bus = &"SFX"
 playback_type = 2
 script = ExtResource("23_mu18u")
@@ -5618,6 +5731,22 @@ ray = NodePath("../CabinRay")
 [node name="Timer" type="Timer" parent="Player/InsideSteps" unique_id=226504891]
 wait_time = 0.5
 one_shot = true
+
+[node name="SnowSteps" type="AudioStreamPlayer" parent="Player" unique_id=10643947 node_paths=PackedStringArray("player", "ray")]
+stream = SubResource("AudioStreamRandomizer_ufs10")
+volume_db = -8.0
+bus = &"SFX"
+playback_type = 2
+script = ExtResource("30_pwx6t")
+player = NodePath("..")
+ray = NodePath("../CabinRay")
+
+[node name="Timer" type="Timer" parent="Player/SnowSteps" unique_id=1951783604]
+wait_time = 0.5
+one_shot = true
+
+[node name="Woosh" type="AudioStreamPlayer" parent="Player" unique_id=102518452]
+stream = SubResource("AudioStreamRandomizer_a7erj")
 
 [node name="UILayer" type="CanvasLayer" parent="." unique_id=1158024071]
 
@@ -5753,6 +5882,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.041147325, 1.2393535, 0.06
 mesh = SubResource("ArrayMesh_a5koa")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="voador/Cube_022" unique_id=838009929]
+collision_layer = 8
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="voador/Cube_022/StaticBody3D" unique_id=254830873]
 shape = SubResource("ConcavePolygonShape3D_pm21f")
@@ -5762,6 +5892,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.041147325, 1.2393535, 0.06
 mesh = SubResource("ArrayMesh_qluai")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="voador/Cube_024" unique_id=44015106]
+collision_layer = 8
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="voador/Cube_024/StaticBody3D" unique_id=697907840]
 shape = SubResource("ConcavePolygonShape3D_oo54l")
@@ -5853,6 +5984,11 @@ bus = &"SFX"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37871456, -0.24935746, 0)
 stream = ExtResource("28_r5yoc")
 volume_db = -25.0
+bus = &"SFX"
+
+[node name="ScrewIn" type="AudioStreamPlayer3D" parent="voador/CabinetDoorLeft" unique_id=1035042265]
+stream = ExtResource("58_n78cu")
+pitch_scale = 2.0
 bus = &"SFX"
 
 [node name="Interactables" type="Node3D" parent="." unique_id=1089254832]
@@ -5994,7 +6130,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0051259995, 0.018639803, -
 mesh = SubResource("ArrayMesh_h6nj2")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Interactables/FloorCabinet/FloorCabinetDoor/Cube_018" unique_id=1514431138]
-collision_layer = 2
+collision_layer = 8
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/FloorCabinet/FloorCabinetDoor/Cube_018/StaticBody3D" unique_id=206014242]
 shape = SubResource("ConcavePolygonShape3D_ctatt")
@@ -6041,6 +6177,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.600953, 1.3000786, -0.02555
 mesh = SubResource("ArrayMesh_ky5y8")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="cabin/Cube" unique_id=1388370132]
+collision_layer = 8
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="cabin/Cube/StaticBody3D" unique_id=81474663]
 shape = SubResource("ConcavePolygonShape3D_npbic")
@@ -6050,6 +6187,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3834398, 1.3000786, -0.025
 mesh = SubResource("ArrayMesh_cke3c")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="cabin/Cube_001" unique_id=132715890]
+collision_layer = 8
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="cabin/Cube_001/StaticBody3D" unique_id=1372809874]
 shape = SubResource("ConcavePolygonShape3D_e6ckp")
@@ -6059,6 +6197,7 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.10875657, 1.3000786, 2.466
 mesh = SubResource("ArrayMesh_8yeby")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="cabin/Cube_002" unique_id=1160235912]
+collision_layer = 8
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="cabin/Cube_002/StaticBody3D" unique_id=668549869]
 shape = SubResource("ConcavePolygonShape3D_mvg0v")
@@ -6068,6 +6207,7 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.26074553, 1.2870915, -2.51
 mesh = SubResource("ArrayMesh_qktj3")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="cabin/Cube_003" unique_id=1905530959]
+collision_layer = 8
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="cabin/Cube_003/StaticBody3D" unique_id=1989197147]
 shape = SubResource("ConcavePolygonShape3D_h3odw")
@@ -6077,6 +6217,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.282569, 1.3107224, -2.20581
 mesh = SubResource("ArrayMesh_apljl")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="cabin/Cube_004" unique_id=1343281793]
+collision_layer = 8
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="cabin/Cube_004/StaticBody3D" unique_id=1369617436]
 shape = SubResource("ConcavePolygonShape3D_5hl1e")
@@ -6086,6 +6227,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.062866, 1.3107224, -2.2058
 mesh = SubResource("ArrayMesh_u1isw")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="cabin/Cube_005" unique_id=897507008]
+collision_layer = 8
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="cabin/Cube_005/StaticBody3D" unique_id=100524315]
 shape = SubResource("ConcavePolygonShape3D_66tox")
@@ -6095,6 +6237,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.282569, 1.3107224, 2.155533
 mesh = SubResource("ArrayMesh_qxtro")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="cabin/Cube_006" unique_id=1181539070]
+collision_layer = 8
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="cabin/Cube_006/StaticBody3D" unique_id=1555569733]
 shape = SubResource("ConcavePolygonShape3D_pq8jk")
@@ -6104,6 +6247,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.062866, 1.3107224, 2.15553
 mesh = SubResource("ArrayMesh_qolu6")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="cabin/Cube_007" unique_id=1957822836]
+collision_layer = 8
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="cabin/Cube_007/StaticBody3D" unique_id=4783736]
 shape = SubResource("ConcavePolygonShape3D_q57r8")
@@ -6113,6 +6257,7 @@ transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 2.282569, 2.7288475, -0.0171
 mesh = SubResource("ArrayMesh_7sqwh")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="cabin/Cube_008" unique_id=922076024]
+collision_layer = 8
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="cabin/Cube_008/StaticBody3D" unique_id=2059172894]
 shape = SubResource("ConcavePolygonShape3D_4kmvx")
@@ -6122,6 +6267,7 @@ transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -2.0787752, 2.7288475, -0.01
 mesh = SubResource("ArrayMesh_djmko")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="cabin/Cube_009" unique_id=697138798]
+collision_layer = 8
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="cabin/Cube_009/StaticBody3D" unique_id=2107211949]
 shape = SubResource("ConcavePolygonShape3D_myjip")
@@ -6131,6 +6277,7 @@ transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, 0.10189669, 2.7288475, -2.1
 mesh = SubResource("ArrayMesh_5pbmf")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="cabin/Cube_010" unique_id=174495707]
+collision_layer = 8
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="cabin/Cube_010/StaticBody3D" unique_id=305688809]
 shape = SubResource("ConcavePolygonShape3D_5nedk")
@@ -6140,6 +6287,7 @@ transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, 0.10189669, 2.7288475, 2.16
 mesh = SubResource("ArrayMesh_f167c")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="cabin/Cube_011" unique_id=1251353233]
+collision_layer = 8
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="cabin/Cube_011/StaticBody3D" unique_id=331385409]
 shape = SubResource("ConcavePolygonShape3D_40xph")
@@ -6149,6 +6297,7 @@ transform = Transform3D(-0.68138695, -2.3841858e-07, 0.73192334, -0.7319233, -2.
 mesh = SubResource("ArrayMesh_7r8ng")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="cabin/Cube_014" unique_id=1790468459]
+collision_layer = 8
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="cabin/Cube_014/StaticBody3D" unique_id=1194196553]
 shape = SubResource("ConcavePolygonShape3D_8lgfd")
@@ -6158,6 +6307,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9277608, 1.028836, -2.52078
 mesh = SubResource("ArrayMesh_hnfnu")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="cabin/Cube_015" unique_id=187364786]
+collision_layer = 8
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="cabin/Cube_015/StaticBody3D" unique_id=1842050924]
 shape = SubResource("ConcavePolygonShape3D_dyafi")
@@ -6167,6 +6317,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7308285, 1.028836, -2.52078
 mesh = SubResource("ArrayMesh_qbbk1")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="cabin/Cube_016" unique_id=1823574887]
+collision_layer = 8
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="cabin/Cube_016/StaticBody3D" unique_id=496037247]
 shape = SubResource("ConcavePolygonShape3D_r5yoc")
@@ -6176,6 +6327,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1949782, 2.9199262, 0)
 mesh = SubResource("ArrayMesh_mmj8a")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="cabin/Cube_021" unique_id=606467010]
+collision_layer = 8
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="cabin/Cube_021/StaticBody3D" unique_id=1404343449]
 shape = SubResource("ConcavePolygonShape3D_1m1ue")
@@ -6185,6 +6337,7 @@ transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 1.3041137, 1.1459968, -2.571
 mesh = SubResource("ArrayMesh_7o3r5")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="cabin/DoorFrameTop" unique_id=968489350]
+collision_layer = 8
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="cabin/DoorFrameTop/StaticBody3D" unique_id=584552778]
 shape = SubResource("ConcavePolygonShape3D_ntuqo")
@@ -6206,6 +6359,7 @@ transform = Transform3D(-0.7071067, -0.70710677, -7.4620004e-08, -0.70710677, 0.
 mesh = SubResource("ArrayMesh_rerlx")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="cabin/RoofLeft" unique_id=1302745468]
+collision_layer = 8
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="cabin/RoofLeft/StaticBody3D" unique_id=1509494779]
 shape = SubResource("ConcavePolygonShape3D_ca4ee")
@@ -6215,6 +6369,7 @@ transform = Transform3D(0.7071068, 0.7071067, 0, -0.7071067, 0.7071068, 0, 0, 0,
 mesh = SubResource("ArrayMesh_vo1cl")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="cabin/RoofRight" unique_id=1905783459]
+collision_layer = 8
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="cabin/RoofRight/StaticBody3D" unique_id=1573032932]
 shape = SubResource("ConcavePolygonShape3D_qaasp")
@@ -6240,7 +6395,7 @@ collision_layer = 256
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="cabin/InsideArea" unique_id=2085722149]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08982086, -0.04345703, 0.037719727)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08982086, -0.04345703, -0.30352783)
 shape = SubResource("BoxShape3D_7b7y8")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=408232112]
@@ -6255,6 +6410,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0045063496, 0.6326734, 0.0
 mesh = SubResource("ArrayMesh_vyt7n")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Bed/Matress" unique_id=693405537]
+collision_layer = 8
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Bed/Matress/StaticBody3D" unique_id=1924752770]
 shape = SubResource("ConcavePolygonShape3D_37qwj")
@@ -6340,6 +6496,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35896492, 0, -3.4714785)
 
 [node name="DrawerCabinet" type="StaticBody3D" parent="." unique_id=780408635]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.854133, 1.9058917, 2.1109293)
+collision_layer = 8
 
 [node name="Slots" type="Node3D" parent="DrawerCabinet" unique_id=42101473]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0065135956, 0)
@@ -6425,7 +6582,7 @@ flyer_right_door = NodePath("../../../voador/CabinetDoorRight")
 libraries/ = SubResource("AnimationLibrary_6oujy")
 
 [node name="RightDoorCol" type="StaticBody3D" parent="DrawerCabinet/RightDoorPivot/DrawerCabRightDoor" unique_id=433754680]
-collision_layer = 2
+collision_layer = 8
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="DrawerCabinet/RightDoorPivot/DrawerCabRightDoor/RightDoorCol" unique_id=649787377]
 shape = SubResource("ConcavePolygonShape3D_hi6a0")
@@ -6624,6 +6781,7 @@ visible = false
 mesh = SubResource("PlaneMesh_1jxku")
 
 [node name="DeskCol" type="StaticBody3D" parent="DrawerCabinet/Desk/Cube_045" unique_id=676181396]
+collision_layer = 8
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="DrawerCabinet/Desk/Cube_045/DeskCol" unique_id=1973253201]
 shape = SubResource("ConcavePolygonShape3D_4wdv8")
@@ -6724,7 +6882,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.044982553, 0.09077251, 0.0
 mesh = SubResource("ArrayMesh_kwnkp")
 
 [node name="Pill" type="StaticBody3D" parent="DrawerCabinet/PillsContainer" unique_id=1185287063 node_paths=PackedStringArray("mesh")]
-transform = Transform3D(1, 0, 0, 0, 0.46819153, 0.883627, 0, -0.883627, 0.46819153, -0.04519017, 0.008882642, 0.028164864)
+transform = Transform3D(1, 0, 0, 0, 0.4681915, 0.88362694, 0, -0.88362694, 0.4681915, -0.04519017, 0.008882642, 0.028164864)
 script = ExtResource("21_ctatt")
 mesh = NodePath("PillMesh")
 metadata/_custom_type_script = "uid://dg6ypfd8vfxr7"
@@ -6736,9 +6894,10 @@ script = ExtResource("8_4mrxx")
 highlight_size = 1
 metadata/_custom_type_script = "uid://bnl31cne70bnt"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="DrawerCabinet/PillsContainer/Pill" unique_id=1034662324]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.007939458, 0)
-shape = SubResource("CapsuleShape3D_cqjtd")
+[node name="PillColl" type="CollisionShape3D" parent="DrawerCabinet/PillsContainer/Pill" unique_id=1034662324]
+transform = Transform3D(0.99999714, -4.156027e-08, 2.3841858e-07, 6.4074993e-07, 0.46019968, -0.8878138, -4.4703484e-08, 0.8878155, 0.46019912, 5.9604645e-07, 0.024212837, 0.031116247)
+shape = SubResource("CylinderShape3D_qetcs")
+disabled = true
 
 [node name="PillSound" type="AudioStreamPlayer3D" parent="DrawerCabinet/PillsContainer" unique_id=986222198]
 stream = ExtResource("63_1v02h")
@@ -7267,6 +7426,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -394.10406, 0)
 mesh = SubResource("QuadMesh_qg546")
 
 [node name="MountainLimits" type="StaticBody3D" parent="." unique_id=866466203]
+collision_layer = 8
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MountainLimits" unique_id=1034863062]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2710876, -5.1152205, -12.105225)

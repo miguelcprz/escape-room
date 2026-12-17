@@ -3,6 +3,8 @@ class_name Sled extends InteractableBody
 @onready var sled_cam_pos: Marker3D = $SledCamPos
 @onready var coll_1: CollisionShape3D = $CollisionShape3D2
 @onready var coll_2: CollisionShape3D = $CollisionShape3D
+@onready var jingle_bells: AudioStreamPlayer3D = $Radio/JingleBells
+
 var has_risen : bool = false
 var can_move : bool = false
 
@@ -11,6 +13,7 @@ func interact() -> void:
 		return
 	
 	has_risen = true
+	jingle_bells.play()
 	player.is_in_sled = true
 	coll_2.disabled = true
 	player.reparent(self)

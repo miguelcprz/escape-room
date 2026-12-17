@@ -113,6 +113,8 @@
 [ext_resource type="AudioStream" uid="uid://gw27425yncf1" path="res://audio/soundscape.mp3" id="86_grmox"]
 [ext_resource type="PackedScene" uid="uid://ctm7crxmpjvqd" path="res://scenes/main_menu.tscn" id="87_xgy6y"]
 [ext_resource type="Script" uid="uid://dhsvdq7jikama" path="res://interactables/end_game_area.gd" id="88_kvmu4"]
+[ext_resource type="AudioStream" uid="uid://b00f2h4mujlp" path="res://audio/static_noise.wav" id="111_26qbd"]
+[ext_resource type="AudioStream" uid="uid://crndfypyn1rk1" path="res://audio/jingle_bells.wav" id="112_optxr"]
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_1dteq"]
 
@@ -5726,6 +5728,38 @@ size = Vector3(1.9362793, 1, 1.8752441)
 [sub_resource type="BoxShape3D" id="BoxShape3D_npbic"]
 size = Vector3(1.8139038, 1.2680035, 4.984131)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8gun0"]
+albedo_color = Color(0.23753911, 0.23753914, 0.23753911, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_nbuqd"]
+material = SubResource("StandardMaterial3D_8gun0")
+size = Vector3(0.62402344, 0.517334, 0.11010742)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tt2q0"]
+albedo_color = Color(0.63375676, 0.6337568, 0.63375676, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_jyrhb"]
+material = SubResource("StandardMaterial3D_tt2q0")
+top_radius = 0.07
+bottom_radius = 0.1
+height = 0.05
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_8ynp4"]
+top_radius = 0.01
+bottom_radius = 0.01
+height = 0.46347657
+
+[sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_7qi4t"]
+clip_count = 2
+clip_0/name = &"intro"
+clip_0/stream = ExtResource("111_26qbd")
+clip_0/auto_advance = 1
+clip_0/next_clip = 1
+clip_1/name = &"jingle"
+clip_1/stream = ExtResource("112_optxr")
+clip_1/auto_advance = 1
+clip_1/next_clip = 1
+
 [sub_resource type="Animation" id="Animation_grmox"]
 length = 0.001
 tracks/0/type = "value"
@@ -6220,6 +6254,10 @@ bus = &"SFX"
 [node name="ScrewIn" type="AudioStreamPlayer3D" parent="voador/CabinetDoorLeft" unique_id=1035042265]
 stream = ExtResource("58_n78cu")
 pitch_scale = 2.0
+bus = &"SFX"
+
+[node name="LockedDoor" type="AudioStreamPlayer3D" parent="voador/CabinetDoorLeft" unique_id=1533260832]
+stream = ExtResource("37_1m1ue")
 bus = &"SFX"
 
 [node name="Interactables" type="Node3D" parent="." unique_id=1089254832]
@@ -7904,6 +7942,23 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17162514, 1.9896703, 0)
 
 [node name="SledCamLookAt" type="Marker3D" parent="Sled" unique_id=1471167242]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17162514, 1.9896703, -1.0180025)
+
+[node name="Radio" type="MeshInstance3D" parent="Sled" unique_id=424988451]
+transform = Transform3D(0.9233466, 0, -0.3839676, 0, 1, 0, 0.3839676, 0, 0.9233466, 0.18798828, 0.8271344, -1.4746609)
+mesh = SubResource("BoxMesh_nbuqd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Sled/Radio" unique_id=1300375399]
+transform = Transform3D(1, 0, 0, 0, 1.1924881e-08, 1, 0, -1, 1.1924881e-08, 0.11928129, 0.07563865, 0.06304741)
+mesh = SubResource("CylinderMesh_jyrhb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Sled/Radio" unique_id=2015238015]
+transform = Transform3D(0.4529541, -0.89153385, 0, 0.89153385, 0.4529541, 0, 0, 0, 1, 0.07834959, 0.35365963, 0)
+mesh = SubResource("CylinderMesh_8ynp4")
+
+[node name="JingleBells" type="AudioStreamPlayer3D" parent="Sled/Radio" unique_id=405988693]
+stream = SubResource("AudioStreamInteractive_7qi4t")
+max_db = -5.0
+panning_strength = 3.0
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2112806274]
 stream = ExtResource("86_grmox")

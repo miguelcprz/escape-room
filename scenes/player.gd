@@ -2,6 +2,7 @@ class_name Player extends CharacterBody3D
 @export var woosh_sound : AudioStreamPlayer
 @export var text_manager : TextManager
 @export var player_anim : AnimationPlayer
+@onready var pain_anim: AnimationPlayer = $"../UILayer/PainVignette/PainAnim"
 
 const GIFT_01 = preload("uid://fhvsrvsy6sp7")
 const GIFT_02 = preload("uid://bes2662pv4d0p")
@@ -34,12 +35,22 @@ const NORMAL_HIGH_CLAMP = PI/3
 const NORMAL_LOWER_CLAMP = -PI/2.5
 const FOCUS_Y_CLAMP = PI/3
 
-@export_range(0.0, 1.0) var mouse_sensitivity := 0.25
+@export_range(0.0, 1.0) var mouse_sensitivity := 0.15
+@export var flipped_vertical : bool = false:
+	set(value):
+		flipped_vertical = value
+		if value == true:
+			vertical_sign = 1
+		elif value == false:
+			vertical_sign = -1
+			
+var vertical_sign : int = -1
 
 @export_category("Gameplay Flags")
 @export var has_door_key : bool = false
 @export var has_hidden_handle : bool = false
 @export var has_cabinets_clue : bool = false
+
 func _ready() -> void:
 	initial_cam_hold_transform = camera_hold.transform
 	high_cam_clamp = PAIN_HIGH_CLAMP
@@ -115,7 +126,10 @@ func _move_camera(event:InputEvent) -> void:
 	_camera_input_direction = mouse_event.screen_relative * mouse_sensitivity
 
 func _control_camera(delta: float) -> void:
-	camera.rotation.x -= +_camera_input_direction.y * delta
+	camera.rotation.x += (vertical_sign)*_camera_input_direction.y * delta
+	if camera.rotation.x < 1.1*lower_cam_clamp and has_neck_pain:
+		pain_anim.play("pain")
+		
 	camera.rotation.x = clamp(camera.rotation.x, lower_cam_clamp, high_cam_clamp)
 	camera.rotation.y -= _camera_input_direction.x * delta
 	if is_camera_focus:

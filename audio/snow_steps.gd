@@ -5,6 +5,7 @@ extends AudioStreamPlayer
 
 func _physics_process(_delta: float) -> void:
 	if player.is_in_sled:
+		stop()
 		return
 		
 	if player.velocity != Vector3.ZERO and not ray.is_colliding():

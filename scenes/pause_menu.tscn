@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cfthqt080ama4"]
 
 [ext_resource type="Script" uid="uid://5vlno5ajj0o7" path="res://scenes/pause_menu.gd" id="1_n87rw"]
+[ext_resource type="PackedScene" uid="uid://rlbrbj3u3t2r" path="res://ui/volume_slider.tscn" id="2_myx47"]
 
 [node name="PauseMenu" type="Control" unique_id=756028545]
 process_mode = 3
@@ -21,17 +22,67 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.7529412)
 
-[node name="Label" type="Label" parent="." unique_id=1965054637]
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1519377309]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -11.5
-offset_right = 20.0
-offset_bottom = 11.5
+offset_left = -291.0
+offset_top = -199.0
+offset_right = 266.0
+offset_bottom = 171.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=983800015]
+layout_mode = 2
+theme_override_constants/separation = 98
+
+[node name="ContinueLabel" type="Label" parent="PanelContainer/VBoxContainer" unique_id=1965054637]
+layout_mode = 2
+size_flags_horizontal = 4
 text = "continuar (Enter)"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=1803915505]
+layout_mode = 2
+
+[node name="Labels" type="VBoxContainer" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=1244957372]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="VolumeLabel" type="Label" parent="PanelContainer/VBoxContainer/HBoxContainer/Labels" unique_id=1371133762]
+layout_mode = 2
+text = "volume"
+
+[node name="VerticalAxisLabel" type="Label" parent="PanelContainer/VBoxContainer/HBoxContainer/Labels" unique_id=1856262240]
+layout_mode = 2
+text = "inverter eixo vertical"
+
+[node name="MouseSensitivity" type="Label" parent="PanelContainer/VBoxContainer/HBoxContainer/Labels" unique_id=490219391]
+layout_mode = 2
+text = "sensibilidade do mouse"
+
+[node name="Values" type="VBoxContainer" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=596300987]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+
+[node name="VolumeSlider" parent="PanelContainer/VBoxContainer/HBoxContainer/Values" unique_id=457898370 instance=ExtResource("2_myx47")]
+layout_mode = 2
+
+[node name="InvertAxisCheckBox" type="CheckBox" parent="PanelContainer/VBoxContainer/HBoxContainer/Values" unique_id=228791721]
+layout_mode = 2
+text = "desligado"
+
+[node name="MouseSensSlider" type="HSlider" parent="PanelContainer/VBoxContainer/HBoxContainer/Values" unique_id=1805124713]
+layout_mode = 2
+min_value = 0.01
+max_value = 1.0
+step = 0.01
+value = 0.01
+
+[connection signal="pressed" from="PanelContainer/VBoxContainer/HBoxContainer/Values/InvertAxisCheckBox" to="." method="_on_invert_axis_check_box_pressed"]
+[connection signal="value_changed" from="PanelContainer/VBoxContainer/HBoxContainer/Values/MouseSensSlider" to="." method="_on_mouse_sens_slider_value_changed"]

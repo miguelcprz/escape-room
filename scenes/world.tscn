@@ -22,6 +22,7 @@
 [ext_resource type="AudioStream" uid="uid://dr25ttme4s3rk" path="res://audio/door_note_text.mp3" id="12_r5yoc"]
 [ext_resource type="AudioStream" uid="uid://dcad2hbqusabq" path="res://audio/acho_que_ja_vi.mp3" id="13_1m1ue"]
 [ext_resource type="Script" uid="uid://cr4ir3revps2h" path="res://interactables/cabinet_door_right.gd" id="13_2lf6f"]
+[ext_resource type="AudioStream" uid="uid://d37x761pfdptb" path="res://audio/firm_bed_handle.mp3" id="13_tjdyg"]
 [ext_resource type="Script" uid="uid://cctgji1dr8eoe" path="res://interactables/cabinet_door_left.gd" id="14_fh13f"]
 [ext_resource type="AudioStream" uid="uid://dprtv04wn0rjn" path="res://audio/velho_sacana.mp3" id="14_ntuqo"]
 [ext_resource type="Texture2D" uid="uid://c1isro7acxfvg" path="res://models/caban/voador_furniture_texture.png" id="14_xo05s"]
@@ -102,7 +103,12 @@
 [ext_resource type="AudioStream" uid="uid://3aamkjd8h8x4" path="res://audio/unroll_paper.mp3" id="69_swu3i"]
 [ext_resource type="AudioStream" uid="uid://2bkreinw7y8b" path="res://audio/open_small_drawer.mp3" id="71_oexs8"]
 [ext_resource type="AudioStream" uid="uid://dxtbbtb1hoju1" path="res://audio/close_small_drawer.mp3" id="72_n78cu"]
+[ext_resource type="Texture2D" uid="uid://ddu7jn6n2m64v" path="res://textures/wall_texture.png" id="74_0fl76"]
+[ext_resource type="Shader" uid="uid://cc2nb6rvdgs0k" path="res://resources/fire.tres" id="75_ld7xo"]
+[ext_resource type="AudioStream" uid="uid://b1ajxe0jdsvcj" path="res://audio/fire.mp3" id="76_l4n3p"]
+[ext_resource type="Texture2D" uid="uid://po5hpah0q1jl" path="res://textures/pinetree_texture.png" id="76_ld7xo"]
 [ext_resource type="AudioStream" uid="uid://dsxisxjiyjp2j" path="res://audio/chair.mp3" id="78_c15v2"]
+[ext_resource type="Script" uid="uid://u8dbxipnpj2e" path="res://interactables/locked_bed_sphere.gd" id="79_0fl76"]
 [ext_resource type="AudioStream" uid="uid://du6c1liklei1e" path="res://audio/videogame_tap.mp3" id="79_oexs8"]
 [ext_resource type="AudioStream" uid="uid://gw27425yncf1" path="res://audio/soundscape.mp3" id="86_grmox"]
 [ext_resource type="PackedScene" uid="uid://ctm7crxmpjvqd" path="res://scenes/main_menu.tscn" id="87_xgy6y"]
@@ -440,6 +446,20 @@ tracks/10/keys = {
 "method": &"stop"
 }]
 }
+tracks/11/type = "method"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("../UILayer/UI/Controls/ControlsHighlightAnim")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(20),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"highlight_controls", -1, 1.0, false],
+"method": &"play"
+}]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_gny1c"]
 _data = {
@@ -508,6 +528,91 @@ _data = {
 &"pain": SubResource("Animation_npbic")
 }
 
+[sub_resource type="Animation" id="Animation_pwx6t"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:offset_transform_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.56078434)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_tjdyg"]
+resource_name = "highlight_controls"
+length = 8.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:offset_transform_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.455, 1.455), Vector2(1, 1), Vector2(1.455, 1.455), Vector2(1, 1), Vector2(1.455, 1.455), Vector2(1, 1), Vector2(1.455, 1.455), Vector2(1, 1), Vector2(1.455, 1.455), Vector2(1, 1), Vector2(1.455, 1.455), Vector2(1, 1), Vector2(1.455, 1.455), Vector2(1, 1), Vector2(1.455, 1.455), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.56078434), Color(1, 1, 1, 1), Color(1, 1, 1, 0.56078434), Color(1, 1, 1, 1), Color(1, 1, 1, 0.56078434), Color(1, 1, 1, 1), Color(1, 1, 1, 0.56078434), Color(1, 1, 1, 1), Color(1, 1, 1, 0.56078434), Color(1, 1, 1, 1), Color(1, 1, 1, 0.56078434), Color(1, 1, 1, 1), Color(1, 1, 1, 0.56078434), Color(1, 1, 1, 1), Color(1, 1, 1, 0.56078434), Color(1, 1, 1, 1), Color(1, 1, 1, 0.56078434)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.02),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0fl76"]
+_data = {
+&"RESET": SubResource("Animation_pwx6t"),
+&"highlight_controls": SubResource("Animation_tjdyg")
+}
+
 [sub_resource type="LabelSettings" id="LabelSettings_iexy4"]
 font_size = 29
 shadow_size = 3
@@ -562,6 +667,11 @@ sky_material = SubResource("ProceduralSkyMaterial_g2t0w")
 background_mode = 2
 background_energy_multiplier = 3.2
 sky = SubResource("Sky_mb8qb")
+fog_enabled = true
+fog_light_color = Color(0.09901055, 9.289235e-06, 0.47927868, 1)
+fog_light_energy = 0.0
+fog_density = 0.0637
+fog_sky_affect = 0.332
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hphrf"]
 resource_name = "Material.012"
@@ -2190,6 +2300,74 @@ shadow_mesh = SubResource("ArrayMesh_qjmqh")
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_1m1ue"]
 data = PackedVector3Array(-0.3074, -2.1422, 0.355, -0.3074, -2.8472, 0.5239, -0.3074, -2.6634998, 0.355, -0.3074, -2.6634998, -0.355, -0.3074, -2.6634998, 0.355, -0.3074, -2.8472, 0.5239, -0.3074, -2.6634998, -0.355, -0.3074, -2.8472, 0.5239, -0.3074, -2.8472, -0.5239, -0.3074, 2.8472, -0.5239, -0.3074, -2.6634998, -0.355, -0.3074, -2.8472, -0.5239, -0.3074, -2.1422, 0.355, -0.3074, 2.8472, -0.5239, -0.3074, -2.8472, 0.5239, -0.3074, -2.8472, 0.5239, -0.3074, 2.8472, -0.5239, -0.3074, 2.8472, 0.5239, -0.3074, 2.8472, -0.5239, -0.3074, -2.1422, -0.355, -0.3074, -2.6634998, -0.355, -0.3074, 2.8472, -0.5239, -0.3074, -2.1422, 0.355, -0.3074, -2.1422, -0.355, -0.3074, -2.8472, -0.5239, 0.3074, 2.8472, -0.5239, -0.3074, 2.8472, -0.5239, -0.3074, -2.8472, -0.5239, 0.3074, -2.8472, -0.5239, 0.3074, 2.8472, -0.5239, 0.3074, -2.8472, -0.5239, 0.3074, 2.8472, 0.5239, 0.3074, 2.8472, -0.5239, 0.3074, -2.8472, -0.5239, 0.3074, -2.8472, 0.5239, 0.3074, 2.8472, 0.5239, 0.3074, -2.8472, 0.5239, -0.3074, 2.8472, 0.5239, 0.3074, 2.8472, 0.5239, 0.3074, -2.8472, 0.5239, -0.3074, -2.8472, 0.5239, -0.3074, 2.8472, 0.5239, -0.3074, -2.8472, -0.5239, 0.3074, -2.8472, 0.5239, 0.3074, -2.8472, -0.5239, -0.3074, -2.8472, -0.5239, -0.3074, -2.8472, 0.5239, 0.3074, -2.8472, 0.5239, -0.3074, 2.8472, -0.5239, -0.2173, 2.8472, 0.3784, -0.3074, 2.8472, 0.5239, -0.3074, 2.8472, -0.5239, -0.2173, 2.8472, -0.3784, -0.2173, 2.8472, 0.3784, 0.19829999, 2.8472, 0.3784, -0.3074, 2.8472, 0.5239, -0.2173, 2.8472, 0.3784, 0.3074, 2.8472, -0.5239, -0.2173, 2.8472, -0.3784, -0.3074, 2.8472, -0.5239, 0.19829999, 2.8472, 0.3784, 0.3074, 2.8472, 0.5239, -0.3074, 2.8472, 0.5239, 0.3074, 2.8472, 0.5239, 0.19829999, 2.8472, 0.3784, 0.3074, 2.8472, -0.5239, 0.3074, 2.8472, -0.5239, 0.19829999, 2.8472, -0.3784, -0.2173, 2.8472, -0.3784, 0.3074, 2.8472, -0.5239, 0.19829999, 2.8472, 0.3784, 0.19829999, 2.8472, -0.3784, 0.1661, -2.6634998, -0.355, -0.3074, -2.1422, -0.355, 0.1661, -2.1422, -0.355, 0.1661, -2.6634998, -0.355, -0.3074, -2.6634998, -0.355, -0.3074, -2.1422, -0.355, 0.1661, -2.1422, 0.355, 0.1661, -2.6634998, -0.355, 0.1661, -2.1422, -0.355, 0.1661, -2.1422, 0.355, 0.1661, -2.6634998, 0.355, 0.1661, -2.6634998, -0.355, 0.1661, -2.1422, 0.355, -0.3074, -2.6634998, 0.355, 0.1661, -2.6634998, 0.355, 0.1661, -2.1422, 0.355, -0.3074, -2.1422, 0.355, -0.3074, -2.6634998, 0.355, -0.3074, -2.1422, -0.355, 0.1661, -2.1422, 0.355, 0.1661, -2.1422, -0.355, -0.3074, -2.1422, -0.355, -0.3074, -2.1422, 0.355, 0.1661, -2.1422, 0.355, -0.3074, -2.6634998, 0.355, 0.1661, -2.6634998, -0.355, 0.1661, -2.6634998, 0.355, -0.3074, -2.6634998, 0.355, -0.3074, -2.6634998, -0.355, 0.1661, -2.6634998, -0.355, -0.2173, 2.8472, 0.3784, -0.2173, 2.3209999, -0.3784, -0.2173, 2.3209999, 0.3784, -0.2173, 2.8472, 0.3784, -0.2173, 2.8472, -0.3784, -0.2173, 2.3209999, -0.3784, -0.2173, 2.8472, -0.3784, 0.19829999, 2.3209999, -0.3784, -0.2173, 2.3209999, -0.3784, -0.2173, 2.8472, -0.3784, 0.19829999, 2.8472, -0.3784, 0.19829999, 2.3209999, -0.3784, 0.19829999, 2.3209999, -0.3784, 0.19829999, 2.8472, 0.3784, 0.19829999, 2.3209999, 0.3784, 0.19829999, 2.3209999, -0.3784, 0.19829999, 2.8472, -0.3784, 0.19829999, 2.8472, 0.3784, 0.19829999, 2.3209999, 0.3784, -0.2173, 2.8472, 0.3784, -0.2173, 2.3209999, 0.3784, 0.19829999, 2.3209999, 0.3784, 0.19829999, 2.8472, 0.3784, -0.2173, 2.8472, 0.3784, -0.2173, 2.3209999, -0.3784, 0.19829999, 2.3209999, 0.3784, -0.2173, 2.3209999, 0.3784, -0.2173, 2.3209999, -0.3784, 0.19829999, 2.3209999, -0.3784, 0.19829999, 2.3209999, 0.3784, -0.28419998, -2.6454, 0.3135, -0.28419998, -2.0825, 0.3475, -0.28419998, -2.6454, 0.3475, -0.28419998, -2.6454, 0.3135, -0.28419998, -2.0825, 0.3135, -0.28419998, -2.0825, 0.3475, -0.28419998, -2.0825, 0.3135, 0.2164, -2.0825, 0.3475, -0.28419998, -2.0825, 0.3475, -0.28419998, -2.0825, 0.3135, 0.2164, -2.0825, 0.3135, 0.2164, -2.0825, 0.3475, 0.2164, -2.0825, 0.3135, 0.2164, -2.6454, 0.3475, 0.2164, -2.0825, 0.3475, 0.2164, -2.0825, 0.3135, 0.2164, -2.6454, 0.3135, 0.2164, -2.6454, 0.3475, 0.2164, -2.6454, 0.3135, -0.28419998, -2.6454, 0.3475, 0.2164, -2.6454, 0.3475, 0.2164, -2.6454, 0.3135, -0.28419998, -2.6454, 0.3135, -0.28419998, -2.6454, 0.3475, -0.28419998, -2.0825, 0.3135, 0.2164, -2.6454, 0.3135, 0.2164, -2.0825, 0.3135, -0.28419998, -2.0825, 0.3135, -0.28419998, -2.6454, 0.3135, 0.2164, -2.6454, 0.3135, 0.2164, -2.0825, 0.3475, -0.28419998, -2.6454, 0.3475, -0.28419998, -2.0825, 0.3475, 0.2164, -2.0825, 0.3475, 0.2164, -2.6454, 0.3475, -0.28419998, -2.6454, 0.3475)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pwx6t"]
+albedo_texture = ExtResource("74_0fl76")
+uv1_scale = Vector3(2.965, 2.185, 2.185)
+
+[sub_resource type="BoxMesh" id="BoxMesh_l4n3p"]
+material = SubResource("StandardMaterial3D_pwx6t")
+size = Vector3(0.80444336, 0.53393555, 0.034423828)
+
+[sub_resource type="Gradient" id="Gradient_0fl76"]
+offsets = PackedFloat32Array(0.0045045046, 0.15915915, 0.5630631, 0.990991)
+colors = PackedColorArray(1, 0.2509804, 0, 0, 0.9411765, 0.3019608, 0, 0.7490196, 0.99215686, 0.6431373, 0, 0.23921569, 0.9411765, 0.3137255, 0, 0.8784314)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_8iybu"]
+gradient = SubResource("Gradient_0fl76")
+
+[sub_resource type="Gradient" id="Gradient_ld7xo"]
+offsets = PackedFloat32Array(0.2072072, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_gaqdl"]
+gradient = SubResource("Gradient_ld7xo")
+fill_to = Vector2(0, 0.5854701)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_l4n3p"]
+noise_type = 2
+fractal_type = 3
+fractal_lacunarity = 1.765
+fractal_gain = 0.715
+fractal_weighted_strength = 0.58
+fractal_ping_pong_strength = 2.875
+cellular_distance_function = 1
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_apiwb"]
+noise = SubResource("FastNoiseLite_l4n3p")
+seamless = true
+
+[sub_resource type="Gradient" id="Gradient_fmmry"]
+offsets = PackedFloat32Array(0.15765765, 0.30701753, 0.3491228, 0.70701754, 1)
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ggjin"]
+gradient = SubResource("Gradient_fmmry")
+fill_from = Vector2(1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_q7ikc"]
+render_priority = 0
+shader = ExtResource("75_ld7xo")
+shader_parameter/Speed = Vector2(0, 0.5)
+shader_parameter/Scale = Vector2(1, 1)
+shader_parameter/Texture_base = SubResource("NoiseTexture2D_apiwb")
+shader_parameter/Texture_add = SubResource("GradientTexture2D_gaqdl")
+shader_parameter/Texture_subtract = SubResource("GradientTexture2D_ggjin")
+shader_parameter/Color_palette = SubResource("GradientTexture1D_8iybu")
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tjdyg"]
+material = SubResource("ShaderMaterial_q7ikc")
+top_radius = 0.1676758
+bottom_radius = 0.28251952
+height = 0.65429664
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l4n3p"]
+albedo_texture = ExtResource("76_ld7xo")
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_0fl76"]
+material = SubResource("StandardMaterial3D_l4n3p")
+top_radius = 0.044921875
+bottom_radius = 0.044921875
+height = 0.68
+
 [sub_resource type="ArrayMesh" id="ArrayMesh_bv2qr"]
 _surfaces = [{
 "aabb": AABB(-0.8838969, -0.59721476, -0.065298535, 0.064839005, 1.2423867, 0.2324552),
@@ -2550,6 +2728,9 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_d3nqu")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_dpu5m"]
+radius = 0.1
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_7bn0s"]
 _surfaces = [{
@@ -4841,8 +5022,10 @@ size = Vector3(0.3234741, 0.32685548, 0.25283203)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iexy4"]
 shading_mode = 0
+disable_fog = true
 albedo_texture = ExtResource("55_qg546")
 uv1_scale = Vector3(10, 10, 10)
+proximity_fade_enabled = true
 
 [sub_resource type="QuadMesh" id="QuadMesh_qg546"]
 material = SubResource("StandardMaterial3D_iexy4")
@@ -5696,6 +5879,13 @@ script = ExtResource("7_h3odw")
 text = "aah... como é bom poder olhar pra baixo de novo."
 metadata/_custom_type_script = "uid://cohijs3ed5msg"
 
+[node name="LockedHandleVoice" type="AudioStreamPlayer" parent="Player/TextManager" unique_id=870636169]
+stream = ExtResource("13_tjdyg")
+bus = &"Voice"
+script = ExtResource("7_h3odw")
+text = "aaarg... é, esse daqui não vai sair de jeito nenhum."
+metadata/_custom_type_script = "uid://cohijs3ed5msg"
+
 [node name="DoorNoteVoice" type="AudioStreamPlayer" parent="Player/TextManager" unique_id=474349953]
 stream = ExtResource("12_r5yoc")
 bus = &"Voice"
@@ -5801,15 +5991,20 @@ grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
 [node name="Controls" type="Label" parent="UILayer/UI" unique_id=795690150]
+visible = false
 modulate = Color(1, 1, 1, 0.56078434)
 layout_mode = 0
 offset_left = 1767.0
 offset_top = 55.0
 offset_right = 1868.0
 offset_bottom = 130.0
+offset_transform_enabled = true
 text = "menu (Enter)
 interagir (E)
 cancelar (Q)"
+
+[node name="ControlsHighlightAnim" type="AnimationPlayer" parent="UILayer/UI/Controls" unique_id=425772725]
+libraries/ = SubResource("AnimationLibrary_0fl76")
 
 [node name="Crosshair" type="Label" parent="UILayer/UI" unique_id=1354213423 node_paths=PackedStringArray("detector", "camera")]
 visible = false
@@ -5885,9 +6080,6 @@ label_settings = SubResource("LabelSettings_iexy4")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="PauseMenu" parent="UILayer" unique_id=756028545 instance=ExtResource("7_i7141")]
-visible = false
-
 [node name="ReliefVignette" type="TextureRect" parent="UILayer" unique_id=429320208]
 modulate = Color(1, 1, 1, 0)
 anchors_preset = 15
@@ -5899,6 +6091,10 @@ texture = ExtResource("22_40xph")
 
 [node name="ReliefAnim" type="AnimationPlayer" parent="UILayer/ReliefVignette" unique_id=146245813]
 libraries/ = SubResource("AnimationLibrary_r5yoc")
+
+[node name="PauseMenu" parent="UILayer" unique_id=756028545 node_paths=PackedStringArray("player") instance=ExtResource("7_i7141")]
+visible = false
+player = NodePath("../../Player")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=410603947]
 environment = SubResource("Environment_6qbq8")
@@ -6367,6 +6563,57 @@ collision_layer = 8
 [node name="CollisionShape3D" type="CollisionShape3D" parent="cabin/Cube_021/StaticBody3D" unique_id=1404343449]
 shape = SubResource("ConcavePolygonShape3D_1m1ue")
 
+[node name="MeshInstance3D" type="MeshInstance3D" parent="cabin/Cube_021" unique_id=805150014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09777832, -2.3896003, -0.3447513)
+mesh = SubResource("BoxMesh_l4n3p")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="cabin/Cube_021" unique_id=1427112857]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.09777832, -2.3896003, 0.0029860437)
+mesh = SubResource("BoxMesh_l4n3p")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="cabin/Cube_021" unique_id=359194538]
+transform = Transform3D(1.9106855e-15, 1, 4.371139e-08, 4.371139e-08, -4.371139e-08, 1, 1, 0, -4.371139e-08, -0.010710239, -2.6790454, 0.0029860437)
+mesh = SubResource("BoxMesh_l4n3p")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="cabin/Cube_021" unique_id=2123464064]
+transform = Transform3D(1.9106855e-15, 1, 4.371139e-08, 4.371139e-08, -4.371139e-08, 1, 1, 0, -4.371139e-08, -0.03885913, -2.149386, -0.028095499)
+mesh = SubResource("BoxMesh_l4n3p")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="cabin/Cube_021" unique_id=538447376]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.09490657, -2.3831306, 0.32770902)
+mesh = SubResource("BoxMesh_l4n3p")
+
+[node name="Fire" type="MeshInstance3D" parent="cabin/Cube_021" unique_id=599934855]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.275689, 0)
+mesh = SubResource("CylinderMesh_tjdyg")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="cabin/Cube_021/Fire" unique_id=1526781907]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.064489365, -0.025552392, 0)
+light_color = Color(0.7177156, 0.5178175, 0, 1)
+light_energy = 3.805
+light_bake_mode = 1
+shadow_enabled = true
+omni_range = 17.114
+omni_attenuation = 1.11
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="cabin/Cube_021/Fire" unique_id=457409073]
+stream = ExtResource("76_l4n3p")
+attenuation_model = 1
+volume_db = -10.0
+max_db = -6.019
+autoplay = true
+max_distance = 8.0
+panning_strength = 1.77
+bus = &"SFX"
+
+[node name="Log" type="MeshInstance3D" parent="cabin/Cube_021" unique_id=1120685955]
+transform = Transform3D(0.8491628, 0.52812684, -0.0021377145, 0, 0.0040476965, 0.99999183, 0.5281311, -0.8491559, 0.0034371533, -0.07185221, -2.6264462, 0.004214432)
+mesh = SubResource("CylinderMesh_0fl76")
+
+[node name="Log2" type="MeshInstance3D" parent="cabin/Cube_021" unique_id=891314708]
+transform = Transform3D(-0.8025546, 0.59657395, -0.0024147718, 0.16968037, 0.23214316, 0.9577672, 0.5719395, 0.7682509, -0.28753442, -0.07185221, -2.5555594, 0.004214432)
+mesh = SubResource("CylinderMesh_0fl76")
+
 [node name="DoorFrameTop" type="MeshInstance3D" parent="cabin" unique_id=129935353]
 transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 1.3041137, 1.1459968, -2.5717123)
 mesh = SubResource("ArrayMesh_7o3r5")
@@ -6465,9 +6712,20 @@ mesh = SubResource("ArrayMesh_o6mo7")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.004506111, 0.6326734, 0.005060196)
 mesh = SubResource("ArrayMesh_6dw8f")
 
-[node name="Sphere" type="MeshInstance3D" parent="Bed/FrontLeftFoot" unique_id=475590056]
+[node name="Sphere" type="MeshInstance3D" parent="Bed/FrontLeftFoot" unique_id=1935549681]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28921074, 0)
 mesh = SubResource("ArrayMesh_myvuh")
+script = ExtResource("8_4mrxx")
+metadata/_custom_type_script = "uid://bnl31cne70bnt"
+
+[node name="LockedBedSphere2" type="StaticBody3D" parent="Bed/FrontLeftFoot/Sphere" unique_id=1805919942 node_paths=PackedStringArray("mesh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5094123, 0.06750703, -1.1231484)
+script = ExtResource("79_0fl76")
+mesh = NodePath("..")
+metadata/_custom_type_script = "uid://dg6ypfd8vfxr7"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bed/FrontLeftFoot/Sphere/LockedBedSphere2" unique_id=612744139]
+shape = SubResource("SphereShape3D_dpu5m")
 
 [node name="FrontRightFoot" type="MeshInstance3D" parent="Bed" unique_id=1101713420]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.004506111, 0.6326734, 0.005060196)
@@ -6484,7 +6742,6 @@ metadata/_custom_type_script = "uid://dg6ypfd8vfxr7"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5040407, 0.34211022, 1.1224647)
 mesh = SubResource("ArrayMesh_h5f3u")
 script = ExtResource("8_4mrxx")
-highlight_size = 1
 metadata/_custom_type_script = "uid://bnl31cne70bnt"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Bed/FrontRightFoot/HiddenHandle/Sphere_001" unique_id=275184742]
@@ -6507,17 +6764,41 @@ max_db = 0.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.004506111, 0.6326734, 0.005060196)
 mesh = SubResource("ArrayMesh_k1qnw")
 
-[node name="Sphere_002" type="MeshInstance3D" parent="Bed/BackLeftFoot" unique_id=398787953]
+[node name="Sphere_002" type="MeshInstance3D" parent="Bed/BackLeftFoot" unique_id=1822933894]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7683716e-07, -1.1920929e-07, 4.7683716e-07)
 mesh = SubResource("ArrayMesh_obrue")
+script = ExtResource("8_4mrxx")
+metadata/_custom_type_script = "uid://bnl31cne70bnt"
+
+[node name="LockedBedSphere" type="StaticBody3D" parent="Bed/BackLeftFoot/Sphere_002" unique_id=892483991 node_paths=PackedStringArray("mesh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52815056, 0.063281655, 1.0035136)
+script = ExtResource("79_0fl76")
+mesh = NodePath("..")
+metadata/_custom_type_script = "uid://dg6ypfd8vfxr7"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bed/BackLeftFoot/Sphere_002/LockedBedSphere" unique_id=1661765855]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.037638545, 0)
+shape = SubResource("SphereShape3D_dpu5m")
 
 [node name="BackRightFoot" type="MeshInstance3D" parent="Bed" unique_id=564590478]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.004506111, 0.6326734, 0.005060196)
 mesh = SubResource("ArrayMesh_u5g1l")
 
-[node name="Sphere_003" type="MeshInstance3D" parent="Bed/BackRightFoot" unique_id=2140606178]
+[node name="Sphere_003" type="MeshInstance3D" parent="Bed/BackRightFoot" unique_id=1171089610]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.1920929e-07, 4.7683716e-07)
 mesh = SubResource("ArrayMesh_hjl4h")
+script = ExtResource("8_4mrxx")
+metadata/_custom_type_script = "uid://bnl31cne70bnt"
+
+[node name="LockedBedSphere2" type="StaticBody3D" parent="Bed/BackRightFoot/Sphere_003" unique_id=1529484874 node_paths=PackedStringArray("mesh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5005423, 0.063281655, 1.0035136)
+script = ExtResource("79_0fl76")
+mesh = NodePath("..")
+metadata/_custom_type_script = "uid://dg6ypfd8vfxr7"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bed/BackRightFoot/Sphere_003/LockedBedSphere2" unique_id=1394976232]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.037638545, 0)
+shape = SubResource("SphereShape3D_dpu5m")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Bed" unique_id=324259073]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0126953125, 0.61678267, -1.1215873)
@@ -7500,7 +7781,7 @@ transform = Transform3D(0.3391571, 0, -0.9407298, 0, 1, 0, 0.9407298, 0, 0.33915
 transform = Transform3D(0.3391571, 0, -0.9407298, 0, 1, 0, 0.9407298, 0, 0.3391571, -15.983245, -9.536743e-07, 1.1246052)
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1912807759]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -394.10406, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -345.11118, 0)
 mesh = SubResource("QuadMesh_qg546")
 
 [node name="MountainLimits" type="StaticBody3D" parent="." unique_id=866466203]

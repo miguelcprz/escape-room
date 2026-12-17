@@ -10,9 +10,10 @@ var is_playing_text : bool = false
 @onready var velho_sacana_voice: Voice = $VelhoSacanaVoice
 @onready var what_voice: Voice = $WhatVoice
 @onready var pain_releaf_voice: Voice = $PainReleafVoice
+@onready var locked_handle_voice: Voice = $LockedHandleVoice
 @onready var relief_anim: AnimationPlayer = $"../../UILayer/ReliefVignette/ReliefAnim"
 
-enum voices {DOOR,SEEN_IT,OLD_PUNK,WHAT,RELIEF}
+enum voices {DOOR,SEEN_IT,OLD_PUNK,WHAT,RELIEF,BED}
 
 var current_pain_voice : Voice
 var current_event_voice : Voice
@@ -56,6 +57,8 @@ func play_voice(voice: voices) -> void:
 		voices.RELIEF:
 			current_event_voice = pain_releaf_voice
 			relief_anim.play("relief")
+		voices.BED:
+			current_event_voice = locked_handle_voice
 	
 	text_box.show()
 	text_box.text = current_event_voice.text

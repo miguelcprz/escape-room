@@ -11,6 +11,7 @@ func interact() -> void:
 		return
 	
 	has_risen = true
+	player.is_in_sled = true
 	coll_2.disabled = true
 	player.reparent(self)
 	player.zoom_camera(sled_cam_look_at,sled_cam_pos.global_position)

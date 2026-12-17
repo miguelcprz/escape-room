@@ -2,7 +2,18 @@
 
 [ext_resource type="AudioStream" uid="uid://csa8gesgwtesp" path="res://audio/hover.mp3" id="1_biaja"]
 [ext_resource type="AudioStream" uid="uid://pv60yk2hiw2e" path="res://audio/press.mp3" id="2_vnc4k"]
+[ext_resource type="Texture2D" uid="uid://ba6qy5pjmm14i" path="res://textures/background.png" id="3_vnc4k"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pwx6t"]
+texture = ExtResource("3_vnc4k")
+texture_margin_left = 20.0
+texture_margin_top = 27.0
+texture_margin_right = 20.0
+texture_margin_bottom = 27.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
 
 [resource]
 Button/sounds/hover_sound = ExtResource("1_biaja")
 Button/sounds/pressed_sound = ExtResource("2_vnc4k")
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_pwx6t")

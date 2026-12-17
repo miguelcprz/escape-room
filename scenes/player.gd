@@ -39,7 +39,7 @@ const FOCUS_Y_CLAMP = PI/3
 @export_category("Gameplay Flags")
 @export var has_door_key : bool = false
 @export var has_hidden_handle : bool = false
-
+@export var has_cabinets_clue : bool = false
 func _ready() -> void:
 	initial_cam_hold_transform = camera_hold.transform
 	high_cam_clamp = PAIN_HIGH_CLAMP

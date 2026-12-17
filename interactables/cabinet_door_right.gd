@@ -5,6 +5,7 @@ extends InteractableBody
 		is_open = value
 		is_open_changed.emit()
 
+
 @onready var open_cabinet_door_right_sound: AudioStreamPlayer3D = $OpenCabinetDoorRightSound
 @onready var close_cabinet_door_right_sound: AudioStreamPlayer3D = $CloseCabinetDoorRightSound
 

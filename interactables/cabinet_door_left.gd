@@ -6,7 +6,7 @@ extends InteractableBody
 	set(value):
 		is_open = value
 		is_open_changed.emit()
-		
+			
 @onready var left_door_anim: AnimationPlayer = $LeftDoorAnim
 signal is_open_changed
 @onready var open_cabinet_door_left_sound: AudioStreamPlayer3D = $OpenCabinetDoorLeftSound

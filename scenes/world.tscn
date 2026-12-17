@@ -71,6 +71,7 @@
 [ext_resource type="Texture2D" uid="uid://ccto8ln6teyrk" path="res://models/drawer_cabinet_furniture_texture.png" id="33_4kbfs"]
 [ext_resource type="Texture2D" uid="uid://b5o0cuxxpcjma" path="res://models/caban/cabin_floor_texture.png" id="33_qg546"]
 [ext_resource type="Texture2D" uid="uid://bc7x6xs7n8yup" path="res://models/drawer_cabinet_floor_texture.png" id="34_f17e3"]
+[ext_resource type="Script" uid="uid://cdp6ueymo01i" path="res://ui/crosshair.gd" id="34_gw1vw"]
 [ext_resource type="Texture2D" uid="uid://c3u8q0idt2dhg" path="res://models/caban/cabin_rough_plank_texture.png" id="34_pf35h"]
 [ext_resource type="Script" uid="uid://c5wh7bcimjm8x" path="res://interactables/drawer_cab_body.gd" id="34_x2olw"]
 [ext_resource type="Texture2D" uid="uid://chxgoj0go4hxn" path="res://models/caban/cabin_roof_texture.png" id="35_iexy4"]
@@ -85,6 +86,7 @@
 [ext_resource type="Texture2D" uid="uid://dx3ysjkrngrn4" path="res://models/desk_floor_texture.png" id="39_hi6a0"]
 [ext_resource type="AudioStream" uid="uid://cdpa8hs1xmnjn" path="res://audio/key.mp3" id="40_ntuqo"]
 [ext_resource type="Texture2D" uid="uid://7ngyqjtenrei" path="res://models/caban/videogame_atari_texture.png" id="40_rga7q"]
+[ext_resource type="Script" uid="uid://b5555p6efq8ot" path="res://ui/items_icons/cabinets_clue_icon.gd" id="40_xiw03"]
 [ext_resource type="Script" uid="uid://4uo1lami78r0" path="res://interactables/rolled_cabinet_code.gd" id="41_hi6a0"]
 [ext_resource type="Script" uid="uid://d2pdung01jmee" path="res://interactables/videogame.gd" id="44_eo1xk"]
 [ext_resource type="AudioStream" uid="uid://c7cturvqfi87h" path="res://audio/selection_wheel.wav" id="45_qaasp"]
@@ -2418,7 +2420,10 @@ material = SubResource("StandardMaterial3D_pm21f")
 size = Vector3(5.265625, 0.55944824, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7b7y8"]
-size = Vector3(4.2776947, 0.91308594, 5.100708)
+size = Vector3(5.392605, 0.91308594, 5.517029)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gw1vw"]
+size = Vector3(6.010742, 0.5897217, 5.3155518)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ctatt"]
 albedo_color = Color(0.079718284, 0.037323847, 0.0035245516, 1)
@@ -2708,7 +2713,7 @@ _data = {
 }
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_luhhm"]
-radius = 0.045
+radius = 0.1
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_jonbo"]
 _surfaces = [{
@@ -2893,6 +2898,9 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_kbw2l")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qetcs"]
+size = Vector3(0.37932396, 0.25679016, 0.39746094)
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_mv1ko"]
 _surfaces = [{
@@ -5599,6 +5607,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8403387, 0, -2.181944)
 
 [node name="Player" type="CharacterBody3D" parent="." unique_id=1071571239 node_paths=PackedStringArray("woosh_sound", "text_manager", "player_anim", "world", "camera", "camera_hold") groups=["player"]]
 transform = Transform3D(-0.9912154, 0.10041849, 0.086069055, 0, 0.65077424, -0.75927126, -0.13225639, -0.7526015, -0.6450575, -0.1191479, 1.0821552, -0.89233685)
+collision_layer = 8
+collision_mask = 8
 script = ExtResource("3_4wyf3")
 woosh_sound = NodePath("Woosh")
 text_manager = NodePath("TextManager")
@@ -5614,11 +5624,20 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5413877, 0)
 script = ExtResource("4_wui3h")
 player = NodePath("../..")
 
-[node name="Detector" type="RayCast3D" parent="Player/CameraHold/Camera3D" unique_id=2098967598]
-target_position = Vector3(0, 0, -1.8)
+[node name="Detector" type="RayCast3D" parent="Player/CameraHold/Camera3D" unique_id=2098967598 node_paths=PackedStringArray("camera", "general_detector")]
+target_position = Vector3(0, 0, -2)
 collision_mask = 3
+hit_from_inside = true
+debug_shape_thickness = 1
 script = ExtResource("7_7r4gi")
+camera = NodePath("..")
+general_detector = NodePath("../GeneralDetector")
 metadata/_custom_type_script = "uid://8a2h1h004vnw"
+
+[node name="GeneralDetector" type="RayCast3D" parent="Player/CameraHold/Camera3D" unique_id=1782165477]
+target_position = Vector3(0, 0, -2)
+collision_mask = 11
+debug_shape_thickness = 1
 
 [node name="AudioListener3D" type="AudioListener3D" parent="Player/CameraHold/Camera3D" unique_id=1608013855]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5413877, 0)
@@ -5721,7 +5740,7 @@ collide_with_bodies = false
 
 [node name="InsideSteps" type="AudioStreamPlayer" parent="Player" unique_id=1858443145 node_paths=PackedStringArray("player", "ray")]
 stream = SubResource("AudioStreamRandomizer_cqjtd")
-volume_db = -18.0
+volume_db = -15.0
 bus = &"SFX"
 playback_type = 2
 script = ExtResource("23_mu18u")
@@ -5792,7 +5811,7 @@ text = "menu (Enter)
 interagir (E)
 cancelar (Q)"
 
-[node name="Crosshair" type="Label" parent="UILayer/UI" unique_id=1354213423]
+[node name="Crosshair" type="Label" parent="UILayer/UI" unique_id=1354213423 node_paths=PackedStringArray("detector", "camera")]
 visible = false
 layout_mode = 1
 anchors_preset = 8
@@ -5809,6 +5828,9 @@ grow_vertical = 2
 text = "+"
 horizontal_alignment = 1
 vertical_alignment = 1
+script = ExtResource("34_gw1vw")
+detector = NodePath("../../../Player/CameraHold/Camera3D/GeneralDetector")
+camera = NodePath("../../../Player/CameraHold/Camera3D")
 
 [node name="ItemIcons" type="VBoxContainer" parent="UILayer/UI" unique_id=871509894]
 layout_mode = 1
@@ -5824,14 +5846,27 @@ theme_override_constants/separation = 75
 [node name="DoorKeyIcon" type="TextureRect" parent="UILayer/UI/ItemIcons" unique_id=1742475687]
 layout_mode = 2
 texture = ExtResource("5_pm21f")
+stretch_mode = 5
 script = ExtResource("6_2lf6f")
 metadata/_custom_type_script = "uid://b5md4hk0q6xrc"
 
 [node name="HiddenHandleIcon" type="TextureRect" parent="UILayer/UI/ItemIcons" unique_id=1127509463]
 layout_mode = 2
 texture = ExtResource("7_luhhm")
+stretch_mode = 5
 script = ExtResource("8_luhhm")
 metadata/_custom_type_script = "uid://b5md4hk0q6xrc"
+
+[node name="CabinetsClue" type="TextureRect" parent="UILayer/UI/ItemIcons" unique_id=595460133 node_paths=PackedStringArray("player")]
+custom_minimum_size = Vector2(100, 150)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_rotation = -0.08552113
+texture = ExtResource("38_hi6a0")
+expand_mode = 3
+stretch_mode = 5
+script = ExtResource("40_xiw03")
+player = NodePath("../../../../Player")
 
 [node name="TextBox" type="Label" parent="UILayer/UI" unique_id=462785511]
 layout_mode = 1
@@ -6395,8 +6430,15 @@ collision_layer = 256
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="cabin/InsideArea" unique_id=2085722149]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08982086, -0.04345703, -0.30352783)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11702919, -0.04345703, -0.09536743)
 shape = SubResource("BoxShape3D_7b7y8")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="cabin" unique_id=2083337652]
+collision_layer = 8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="cabin/StaticBody3D" unique_id=1166091535]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10205078, -0.20513916, 0.049865723)
+shape = SubResource("BoxShape3D_gw1vw")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=408232112]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4428407, 0.0043857396, 1.0921873)
@@ -6497,6 +6539,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35896492, 0, -3.4714785)
 [node name="DrawerCabinet" type="StaticBody3D" parent="." unique_id=780408635]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.854133, 1.9058917, 2.1109293)
 collision_layer = 8
+collision_mask = 0
 
 [node name="Slots" type="Node3D" parent="DrawerCabinet" unique_id=42101473]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0065135956, 0)
@@ -6505,17 +6548,50 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0065135956, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19836044, 0.15039629, -0.013280392)
 mesh = SubResource("ArrayMesh_e50wj")
 
+[node name="StaticBody3D" type="StaticBody3D" parent="DrawerCabinet/Slots/Cube_029" unique_id=988871751]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.017897844)
+collision_layer = 8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DrawerCabinet/Slots/Cube_029/StaticBody3D" unique_id=470846705]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0031747818, -0.020179749, -0.092285156)
+shape = SubResource("BoxShape3D_qetcs")
+
 [node name="Cube_030" type="MeshInstance3D" parent="DrawerCabinet/Slots" unique_id=1890850440]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22659802, 0.15039629, -0.013280392)
 mesh = SubResource("ArrayMesh_k6ym4")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="DrawerCabinet/Slots/Cube_030" unique_id=947287089]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.011348784, 0, -0.0008814335)
+collision_layer = 8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DrawerCabinet/Slots/Cube_030/StaticBody3D2" unique_id=811372401]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.002456665, -0.020179749, -0.092285156)
+shape = SubResource("BoxShape3D_qetcs")
 
 [node name="Cube_031" type="MeshInstance3D" parent="DrawerCabinet/Slots" unique_id=701249804]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19836044, -0.19700885, -0.013280392)
 mesh = SubResource("ArrayMesh_4h5yo")
 
+[node name="StaticBody3D3" type="StaticBody3D" parent="DrawerCabinet/Slots/Cube_031" unique_id=805870078]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.003801465, 0.029429793, -0.011640787)
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DrawerCabinet/Slots/Cube_031/StaticBody3D3" unique_id=1680347892]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.002456665, -0.020179749, -0.092285156)
+shape = SubResource("BoxShape3D_qetcs")
+
 [node name="Cube_032" type="MeshInstance3D" parent="DrawerCabinet/Slots" unique_id=573713154]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22659802, -0.19700885, -0.013280392)
 mesh = SubResource("ArrayMesh_1hwx7")
+
+[node name="StaticBody3D4" type="StaticBody3D" parent="DrawerCabinet/Slots/Cube_032" unique_id=1531171660]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.009291112, 0.029574156, 0.020189524)
+collision_layer = 8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DrawerCabinet/Slots/Cube_032/StaticBody3D4" unique_id=708080557]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.023124695, -0.020179749, -0.118652344)
+shape = SubResource("BoxShape3D_qetcs")
 
 [node name="Cube_033" type="MeshInstance3D" parent="DrawerCabinet/Slots" unique_id=1205112811]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5472324, -0.02331692, -0.013280392)
@@ -6566,7 +6642,7 @@ bus = &"SFX"
 [node name="RightDoorPivot" type="Node3D" parent="DrawerCabinet" unique_id=1960833553]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7076028, 0, -0.25863743)
 
-[node name="DrawerCabRightDoor" type="MeshInstance3D" parent="DrawerCabinet/RightDoorPivot" unique_id=1033686428 node_paths=PackedStringArray("left_door", "top_left_drawer", "bottom_left_drawer", "top_right_drawer", "bottom_right_drawer", "flyer_left_door", "flyer_right_door")]
+[node name="DrawerCabRightDoor" type="MeshInstance3D" parent="DrawerCabinet/RightDoorPivot" unique_id=1033686428 node_paths=PackedStringArray("left_door", "top_left_drawer", "bottom_left_drawer", "top_right_drawer", "bottom_right_drawer", "flyer_left_door", "flyer_right_door", "player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12848991, -0.022729516, 0.002781868)
 mesh = SubResource("ArrayMesh_fq6ma")
 script = ExtResource("36_x2olw")
@@ -6577,6 +6653,7 @@ top_right_drawer = NodePath("../../TopRightDrawer")
 bottom_right_drawer = NodePath("../../BottomRightDrawer")
 flyer_left_door = NodePath("../../../voador/CabinetDoorLeft")
 flyer_right_door = NodePath("../../../voador/CabinetDoorRight")
+player = NodePath("../../../Player")
 
 [node name="DrawerCabRightDoorAnim" type="AnimationPlayer" parent="DrawerCabinet/RightDoorPivot/DrawerCabRightDoor" unique_id=929510092]
 libraries/ = SubResource("AnimationLibrary_6oujy")
@@ -6603,7 +6680,7 @@ mesh = NodePath("TopLeftDrawerMesh/TopLeftDrawerDoor")
 metadata/_custom_type_script = "uid://c5wh7bcimjm8x"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="DrawerCabinet/TopLeftDrawer" unique_id=1206328153]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.002775669, 0.122736275, -0.25585556)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.002775669, 0.122736216, -0.25929356)
 shape = SubResource("ConcavePolygonShape3D_x2olw")
 
 [node name="TopLeftDrawerMesh" type="MeshInstance3D" parent="DrawerCabinet/TopLeftDrawer" unique_id=2112509227]
@@ -6818,10 +6895,11 @@ shape = SubResource("BoxShape3D_eo1xk")
 [node name="LeftDeskDrawerAnim" type="AnimationPlayer" parent="DrawerCabinet/Desk/LeftDeskDrawer" unique_id=326985629]
 libraries/ = SubResource("AnimationLibrary_x28ej")
 
-[node name="RolledCabinetCode" type="StaticBody3D" parent="DrawerCabinet/Desk/LeftDeskDrawer" unique_id=1808164165 node_paths=PackedStringArray("mesh")]
+[node name="RolledCabinetCode" type="StaticBody3D" parent="DrawerCabinet/Desk/LeftDeskDrawer" unique_id=1808164165 node_paths=PackedStringArray("drawer_cab_right_door", "mesh")]
 transform = Transform3D(-0.97828436, -0.20726721, 0, 0.20726721, -0.97828436, 0, 0, 0, 1, 0.13294455, -0.0024348553, 0.071059465)
 collision_layer = 2
 script = ExtResource("41_hi6a0")
+drawer_cab_right_door = NodePath("../../../RightDoorPivot/DrawerCabRightDoor")
 mesh = NodePath("RolledCabinetCodeMesh")
 metadata/_custom_type_script = "uid://dg6ypfd8vfxr7"
 

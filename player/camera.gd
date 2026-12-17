@@ -8,11 +8,13 @@ func _physics_process(_delta: float) -> void:
 	
 	if player.velocity == Vector3.ZERO:
 		camera_shake.pause()
-	
+
+		
 	if player.is_in_sled:
 		return
 	
 	if player.velocity != Vector3.ZERO and not camera_shake.is_playing():
 		camera_shake.play("camera_shake")
+
 	
 	

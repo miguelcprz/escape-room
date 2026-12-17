@@ -13,6 +13,7 @@ extends MeshInstance3D
 @onready var drawer_cab_right_door_anim: AnimationPlayer = $DrawerCabRightDoorAnim
 @onready var open_drawer_cab_right_door: AudioStreamPlayer3D = $OpenDrawerCabRightDoor
 
+@export var player : Player
 
 var has_opened : bool = false
 
@@ -40,3 +41,6 @@ func check_solution() -> void:
 		open_drawer_cab_right_door.play()
 		drawer_cab_right_door_anim.play("open")
 		pill_coll.disabled = false
+		player.has_cabinets_clue = false
+		
+		

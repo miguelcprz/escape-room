@@ -5,6 +5,7 @@ class_name Sled extends InteractableBody
 @onready var coll_2: CollisionShape3D = $CollisionShape3D
 @onready var jingle_bells: AudioStreamPlayer3D = $Radio/JingleBells
 
+signal is_in_sky
 var has_risen : bool = false
 var can_move : bool = false
 
@@ -22,6 +23,7 @@ func interact() -> void:
 	var tween = create_tween()
 	tween.tween_property(self,"global_position",final_height_pos,6.0)
 	await tween.finished
+	is_in_sky.emit()
 	jingle_bells.play()
 	player.is_in_sled = true
 	can_move = true

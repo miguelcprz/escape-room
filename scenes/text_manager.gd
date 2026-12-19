@@ -29,7 +29,11 @@ func _on_pain_anim_timer_timeout() -> void:
 		return
 	
 	pain_anim.play("pain")
-	current_pain_voice = pain_texts.get_children().pick_random()
+	var pain_texts_no_repeat : Array = pain_texts.get_children()
+	if current_pain_voice:
+		pain_texts_no_repeat.erase(current_pain_voice)
+		
+	current_pain_voice = pain_texts_no_repeat.pick_random()
 	text_box.text = current_pain_voice.text
 	text_box.show()
 	current_pain_voice.finished.connect(text_box.hide,4)

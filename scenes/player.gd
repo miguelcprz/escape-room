@@ -72,8 +72,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	if is_in_sled and event.is_action_pressed("interact"):
 		var new_gift: Gift = GIFTS.pick_random().instantiate()
 		world.add_child(new_gift)
-		new_gift.global_position = camera.global_position
-		new_gift.launch(camera.global_basis.z)
+		new_gift.global_position = \
+			camera.project_position(get_viewport().get_visible_rect().size/2,1.0)
+		
+		var shoot_dir : Vector3 = camera.global_basis.z
+		new_gift.launch(shoot_dir)
 		woosh_sound.play()
 
 func _physics_process(delta: float) -> void:

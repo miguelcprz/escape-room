@@ -114,7 +114,14 @@
 [ext_resource type="PackedScene" uid="uid://ctm7crxmpjvqd" path="res://scenes/main_menu.tscn" id="87_xgy6y"]
 [ext_resource type="Script" uid="uid://dhsvdq7jikama" path="res://interactables/end_game_area.gd" id="88_kvmu4"]
 [ext_resource type="AudioStream" uid="uid://b00f2h4mujlp" path="res://audio/static_noise.wav" id="111_26qbd"]
+[ext_resource type="Texture2D" uid="uid://cuho7xrkdqpdt" path="res://textures/sled_texture.png" id="111_nbuqd"]
+[ext_resource type="Texture2D" uid="uid://dsl351xxrit6j" path="res://textures/plastic_texture.png" id="112_3t06w"]
+[ext_resource type="Material" uid="uid://dqv3g6mqkov0j" path="res://materials/gift_2.tres" id="112_hi2pd"]
 [ext_resource type="AudioStream" uid="uid://crndfypyn1rk1" path="res://audio/jingle_bells.wav" id="112_optxr"]
+[ext_resource type="Material" uid="uid://d3vlax0nuc6kt" path="res://materials/gift_5.tres" id="113_gyxkx"]
+[ext_resource type="Material" uid="uid://c1x7um5gvdee2" path="res://materials/gift_1.tres" id="114_vaid7"]
+[ext_resource type="Material" uid="uid://dsy5sql1govx6" path="res://materials/gift_3.tres" id="115_fnm1x"]
+[ext_resource type="Script" uid="uid://c3pg5utrmdn4g" path="res://interactables/gift_delivery_area.gd" id="122_gyxkx"]
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_1dteq"]
 
@@ -5046,6 +5053,12 @@ plane = Plane(1, 0, 0, 0)
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_ynkt8"]
 plane = Plane(0, 0, -1, 0)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_26qbd"]
+albedo_texture = ExtResource("111_nbuqd")
+metallic = 0.65
+metallic_specular = 0.26
+uv1_scale = Vector3(16, 16, 16)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k0myo"]
 resource_name = "treno"
 cull_mode = 2
@@ -5729,14 +5742,15 @@ size = Vector3(1.9362793, 1, 1.8752441)
 size = Vector3(1.8139038, 1.2680035, 4.984131)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8gun0"]
-albedo_color = Color(0.23753911, 0.23753914, 0.23753911, 1)
+albedo_texture = ExtResource("112_3t06w")
+uv1_scale = Vector3(10, 10, 10)
 
 [sub_resource type="BoxMesh" id="BoxMesh_nbuqd"]
 material = SubResource("StandardMaterial3D_8gun0")
 size = Vector3(0.62402344, 0.517334, 0.11010742)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tt2q0"]
-albedo_color = Color(0.63375676, 0.6337568, 0.63375676, 1)
+albedo_texture = ExtResource("112_3t06w")
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_jyrhb"]
 material = SubResource("StandardMaterial3D_tt2q0")
@@ -5759,6 +5773,16 @@ clip_1/name = &"jingle"
 clip_1/stream = ExtResource("112_optxr")
 clip_1/auto_advance = 1
 clip_1/next_clip = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vaid7"]
+shading_mode = 0
+albedo_color = Color(1, 1, 0.654902, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_hi2pd"]
+material = SubResource("StandardMaterial3D_vaid7")
+top_radius = 0.1
+bottom_radius = 0.1
+height = 0.05
 
 [sub_resource type="Animation" id="Animation_grmox"]
 length = 0.001
@@ -5800,6 +5824,20 @@ _data = {
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_cqjtd"]
 size = Vector3(50, 50, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fnm1x"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.5882353, 0.94509804, 0, 0.75686276)
+
+[sub_resource type="TorusMesh" id="TorusMesh_hi2pd"]
+material = SubResource("StandardMaterial3D_fnm1x")
+inner_radius = 1.002
+outer_radius = 1.19
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_bbgx3"]
+height = 1.0
+radius = 1.3
 
 [node name="World" type="Node3D" unique_id=1383153721]
 script = ExtResource("1_qfnet")
@@ -5915,6 +5953,7 @@ metadata/_custom_type_script = "uid://cohijs3ed5msg"
 
 [node name="LockedHandleVoice" type="AudioStreamPlayer" parent="Player/TextManager" unique_id=870636169]
 stream = ExtResource("13_tjdyg")
+volume_db = -5.0
 bus = &"Voice"
 script = ExtResource("7_h3odw")
 text = "aaarg... é, esse daqui não vai sair de jeito nenhum."
@@ -7843,18 +7882,21 @@ shape = SubResource("WorldBoundaryShape3D_ynkt8")
 
 [node name="Sled" type="StaticBody3D" parent="." unique_id=1466496105 node_paths=PackedStringArray("mesh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5677423, 0, -6.2618117)
+collision_layer = 9
 script = ExtResource("56_pf35h")
 mesh = NodePath("SledMesh")
 metadata/_custom_type_script = "uid://dg6ypfd8vfxr7"
 
 [node name="SledMesh" type="MeshInstance3D" parent="Sled" unique_id=1089342646]
 transform = Transform3D(-0.99815726, 0.006013382, 0.06038247, 0, 0.99507767, -0.099098004, -0.060681164, -0.09891539, -0.993244, -0.18996239, 0.86759955, -0.042738438)
+material_override = SubResource("StandardMaterial3D_26qbd")
 mesh = SubResource("ArrayMesh_ax5u7")
 script = ExtResource("8_4mrxx")
 metadata/_custom_type_script = "uid://bnl31cne70bnt"
 
 [node name="Cube_066" type="MeshInstance3D" parent="Sled" unique_id=1722218486]
 transform = Transform3D(-0.99815726, 0.006013382, 0.06038247, 0, 0.99507767, -0.099098004, -0.060681164, -0.09891539, -0.993244, -0.19577217, 1.2241752, 0.5617361)
+material_override = SubResource("StandardMaterial3D_26qbd")
 mesh = SubResource("ArrayMesh_mur08")
 
 [node name="Cube_067" type="MeshInstance3D" parent="Sled" unique_id=1669889092]
@@ -7883,6 +7925,7 @@ mesh = SubResource("ArrayMesh_hpbd0")
 
 [node name="Cube_073" type="MeshInstance3D" parent="Sled" unique_id=1748635357]
 transform = Transform3D(-0.99815726, 0.006013382, 0.06038247, 0, 0.99507767, -0.099098004, -0.060681164, -0.09891539, -0.993244, -0.26919365, 1.785682, 1.5192556)
+material_override = SubResource("StandardMaterial3D_26qbd")
 mesh = SubResource("ArrayMesh_xmkxv")
 
 [node name="Cube_074" type="MeshInstance3D" parent="Sled" unique_id=1992650356]
@@ -7892,42 +7935,52 @@ mesh = SubResource("ArrayMesh_3ob4p")
 [node name="Cube_075" type="MeshInstance3D" parent="Sled" unique_id=2008795455]
 transform = Transform3D(-0.8895987, 0, 0.45674303, 0, 1, 0, -0.45674303, 0, -0.8895987, -0.2239294, 2.0263424, 1.8661966)
 mesh = SubResource("ArrayMesh_bykm2")
+surface_material_override/0 = ExtResource("112_hi2pd")
 
 [node name="Cube_076" type="MeshInstance3D" parent="Sled" unique_id=1526281971]
 transform = Transform3D(0.22101793, 0, 0.9752698, 0, 1, 0, -0.9752698, 0, 0.22101793, -0.9400134, 2.0263424, 1.8226638)
 mesh = SubResource("ArrayMesh_jxnar")
+surface_material_override/0 = ExtResource("113_gyxkx")
 
 [node name="Cube_077" type="MeshInstance3D" parent="Sled" unique_id=1640884645]
 transform = Transform3D(-0.08470841, 0, 0.9964059, 0, 1, 0, -0.9964059, 0, -0.08470841, 0.3604884, 2.0263424, 1.2594762)
 mesh = SubResource("ArrayMesh_yi6fb")
+surface_material_override/0 = ExtResource("113_gyxkx")
 
 [node name="Cube_078" type="MeshInstance3D" parent="Sled" unique_id=397644223]
 transform = Transform3D(-0.08470841, 0, 0.9964059, 0, 1, 0, -0.9964059, 0, -0.08470841, -0.23962498, 2.0263424, 1.2229934)
 mesh = SubResource("ArrayMesh_w0psb")
+surface_material_override/0 = ExtResource("112_hi2pd")
 
 [node name="Cube_079" type="MeshInstance3D" parent="Sled" unique_id=796016392]
 transform = Transform3D(0.4765487, 0, 0.87914824, 0, 1, 0, -0.87914824, 0, 0.4765487, -0.8136525, 2.0263424, 1.1880965)
 mesh = SubResource("ArrayMesh_00jt5")
+surface_material_override/0 = ExtResource("114_vaid7")
 
 [node name="Cube_080" type="MeshInstance3D" parent="Sled" unique_id=606157321]
 transform = Transform3D(0.723436, 0, 0.69039154, 0, 1, 0, -0.69039154, 0, 0.723436, 0.25763416, 2.0263424, 1.8118944)
 mesh = SubResource("ArrayMesh_hf0hr")
+surface_material_override/0 = ExtResource("113_gyxkx")
 
 [node name="Cube_081" type="MeshInstance3D" parent="Sled" unique_id=2114231851]
 transform = Transform3D(-0.99437845, 0, -0.10588479, 0, 1, 0, 0.10588479, 0, -0.99437845, -0.2239294, 2.3849192, 1.8661966)
 mesh = SubResource("ArrayMesh_kpyxb")
+surface_material_override/0 = ExtResource("113_gyxkx")
 
 [node name="Cube_082" type="MeshInstance3D" parent="Sled" unique_id=639087188]
 transform = Transform3D(-0.5696846, 0, 0.8218634, 0, 1, 0, -0.8218634, 0, -0.5696846, -0.79523754, 2.3922102, 1.8314652)
 mesh = SubResource("ArrayMesh_egado")
+surface_material_override/0 = ExtResource("115_fnm1x")
 
 [node name="Cube_083" type="MeshInstance3D" parent="Sled" unique_id=1573650028]
 transform = Transform3D(-0.9453126, 0, 0.32616588, 0, 1, 0, -0.32616588, 0, -0.9453126, -0.43933964, 2.3849192, 1.2119775)
 mesh = SubResource("ArrayMesh_i678g")
+surface_material_override/0 = ExtResource("112_hi2pd")
 
 [node name="Cube_084" type="MeshInstance3D" parent="Sled" unique_id=989421279]
 transform = Transform3D(-0.70692605, 0, 0.70728755, 0, 1, 0, -0.70728755, 0, -0.70692605, 0.14416695, 2.3849192, 1.6328006)
 mesh = SubResource("ArrayMesh_2gd6o")
+surface_material_override/0 = ExtResource("114_vaid7")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="Sled" unique_id=1100433479]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22628784, 1.7331007, 1.4815221)
@@ -7960,6 +8013,26 @@ stream = SubResource("AudioStreamInteractive_7qi4t")
 max_db = -5.0
 panning_strength = 3.0
 
+[node name="SpotLight3D" type="SpotLight3D" parent="Sled" unique_id=934082189]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.72462654, 0.774539, -2.290711)
+light_energy = 6.0
+spot_range = 10.0
+spot_angle = 70.0
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="Sled" unique_id=1836562470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.50119495, 0.8299272, -2.290711)
+light_energy = 6.0
+spot_range = 10.0
+spot_angle = 70.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Sled" unique_id=943512470]
+transform = Transform3D(1, 0, 0, 0, -0.012566794, 0.9999211, 0, -0.9999211, -0.012566794, -0.7477865, 0.72631085, -2.137938)
+mesh = SubResource("CylinderMesh_hi2pd")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Sled" unique_id=1067612809]
+transform = Transform3D(1, 0, 0, 0, 0.017818172, 0.99984133, 0, -0.99984133, 0.017818172, 0.61210155, 0.72631085, -2.0637155)
+mesh = SubResource("CylinderMesh_hi2pd")
+
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2112806274]
 stream = ExtResource("86_grmox")
 autoplay = true
@@ -7987,5 +8060,20 @@ script = ExtResource("88_kvmu4")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="EndGameArea" unique_id=1574471959]
 shape = SubResource("BoxShape3D_cqjtd")
 
+[node name="GiftDeliveryArea" type="Area3D" parent="." unique_id=1751790254]
+transform = Transform3D(0.8022443, 0, 0.5969959, 0, 1, 0, -0.5969959, 0, 0.8022443, -3.3816528, 13.770106, -79.17569)
+collision_layer = 0
+collision_mask = 256
+script = ExtResource("122_gyxkx")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="GiftDeliveryArea" unique_id=45433069]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("TorusMesh_hi2pd")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GiftDeliveryArea" unique_id=243804600]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+shape = SubResource("CylinderShape3D_bbgx3")
+
 [connection signal="timeout" from="Player/TextManager/PainAnimTimer" to="Player/TextManager" method="_on_pain_anim_timer_timeout"]
 [connection signal="body_entered" from="EndGameArea" to="EndGameArea" method="_on_body_entered"]
+[connection signal="body_entered" from="GiftDeliveryArea" to="GiftDeliveryArea" method="_on_body_entered"]

@@ -15,7 +15,7 @@ texture_repeat = 2
 output_port_for_preview = 0
 
 [sub_resource type="VisualShaderNodeFrame" id="VisualShaderNodeFrame_lyvol"]
-size = Vector2(385, 165.99998)
+size = Vector2(385, 166)
 attached_nodes = PackedInt32Array(5)
 
 [sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_0q7xr"]

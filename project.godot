@@ -310,6 +310,10 @@ LMB={
 )]
 }
 
+[layer_names]
+
+3d_physics/layer_9="gift"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

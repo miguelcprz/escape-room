@@ -13,7 +13,6 @@ func interact() -> void:
 		return
 	
 	has_risen = true
-	jingle_bells.play()
 	player.is_in_sled = true
 	coll_2.disabled = true
 	player.reparent(self)
@@ -23,12 +22,14 @@ func interact() -> void:
 	var tween = create_tween()
 	tween.tween_property(self,"global_position",final_height_pos,6.0)
 	await tween.finished
+	jingle_bells.play()
 	player.is_in_sled = true
 	can_move = true
 
 func _physics_process(_delta: float) -> void:
 	if can_move == true:
 		move_and_collide(Vector3(0,0,-0.2))
+
 	
 	
 	

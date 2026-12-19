@@ -1,7 +1,7 @@
 class_name Gift extends RigidBody3D
 
 var can_move : bool = false
-const SPEED = 20
+const SPEED = 30
 var dir : Vector3
 
 func _ready() -> void:

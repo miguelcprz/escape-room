@@ -1,15 +1,14 @@
 [gd_scene format=3 uid="uid://bes2662pv4d0p"]
 
 [ext_resource type="Script" uid="uid://d38m3ntxhe1t7" path="res://interactables/Gift.gd" id="1_25612"]
+[ext_resource type="Material" uid="uid://dqv3g6mqkov0j" path="res://materials/gift_2.tres" id="2_uo8p4"]
+[ext_resource type="Shader" uid="uid://cc2nb6rvdgs0k" path="res://resources/fire.tres" id="3_2uroe"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_e6ckp"]
 size = Vector3(0.14074707, 0.18774414, 0.38061523)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gi7mx"]
-albedo_color = Color(0.45882353, 0, 0.5764706, 1)
-
 [sub_resource type="BoxMesh" id="BoxMesh_25612"]
-material = SubResource("StandardMaterial3D_gi7mx")
+material = ExtResource("2_uo8p4")
 size = Vector3(0.15, 0.2, 0.4)
 
 [sub_resource type="Curve" id="Curve_25612"]
@@ -19,8 +18,47 @@ point_count = 2
 [sub_resource type="Gradient" id="Gradient_gi7mx"]
 colors = PackedColorArray(0.9080024, 0.52474844, 3.85046e-07, 1, 1, 1, 1, 1)
 
+[sub_resource type="Gradient" id="Gradient_nhxcj"]
+colors = PackedColorArray(0.92464817, 4.3606462e-05, 0.67351496, 1, 1, 0.74294037, 0.8511684, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_bik0y"]
+gradient = SubResource("Gradient_nhxcj")
+
+[sub_resource type="Gradient" id="Gradient_7ig1x"]
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_uq2s8"]
+gradient = SubResource("Gradient_7ig1x")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_p7dwj"]
+noise_type = 2
+seed = 45
+frequency = 0.0107
+fractal_octaves = 1
+cellular_distance_function = 1
+cellular_jitter = 0.845
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_mcb7q"]
+noise = SubResource("FastNoiseLite_p7dwj")
+seamless = true
+
+[sub_resource type="Gradient" id="Gradient_3b0lj"]
+colors = PackedColorArray(0, 0, 0, 1, 0.52906674, 0.5290667, 0.5290667, 0.5529412)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_6rng6"]
+gradient = SubResource("Gradient_3b0lj")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j5m6q"]
+render_priority = 0
+shader = ExtResource("3_2uroe")
+shader_parameter/Speed = Vector2(-10, 0)
+shader_parameter/Scale = Vector2(0.1, 1)
+shader_parameter/Texture_base = SubResource("NoiseTexture2D_mcb7q")
+shader_parameter/Texture_add = SubResource("GradientTexture1D_uq2s8")
+shader_parameter/Texture_subtract = SubResource("GradientTexture1D_6rng6")
+shader_parameter/Color_palette = SubResource("GradientTexture1D_bik0y")
+
 [node name="Gift02" type="RigidBody3D" unique_id=982453828]
-collision_layer = 2
+collision_layer = 256
 collision_mask = 0
 script = ExtResource("1_25612")
 metadata/_custom_type_script = "uid://d38m3ntxhe1t7"
@@ -39,3 +77,5 @@ width = 0.2
 width_curve = SubResource("Curve_25612")
 color_gradient = SubResource("Gradient_gi7mx")
 mesh_alignment = 0
+material_mode = 2
+material = SubResource("ShaderMaterial_j5m6q")

@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dqv3g6mqkov0j"]
+
+[ext_resource type="Texture2D" uid="uid://b6quwlyt6nbad" path="res://textures/gift_2.png" id="1_6qa2a"]
+
+[resource]
+albedo_texture = ExtResource("1_6qa2a")
+uv1_scale = Vector3(1.56, 1.56, 1.56)

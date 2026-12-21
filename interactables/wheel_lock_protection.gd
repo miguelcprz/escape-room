@@ -3,6 +3,7 @@ var is_in_zoom : bool = false
 var is_open : bool = false
 @export var col : CollisionShape3D
 
+
 func interact() -> void:
 	if is_open:
 		return

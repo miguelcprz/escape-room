@@ -67,7 +67,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 		
 	if event is InputEventMouseMotion:
-		_move_camera(event)
+		_move_camera_mouse(event)
 	
 	if is_in_sled and event.is_action_pressed("interact"):
 		var new_gift: Gift = GIFTS.pick_random().instantiate()
@@ -85,6 +85,9 @@ func _physics_process(delta: float) -> void:
 		
 	_move_player(delta)
 	_control_camera(delta)
+	
+	if InputManager.input_mode != InputManager.inputMode.MOUSE:
+		_move_camera_joystick()
 
 
 func disable_movement() -> void:
@@ -121,13 +124,26 @@ func _move_player(delta:float) -> void:
 	velocity = velocity.move_toward(move_direction * move_speed, acceleration * delta)
 	move_and_slide()
 
-func _move_camera(event:InputEvent) -> void:
-	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED or not move_camera_enabled:
+func _move_camera_mouse(event:InputEvent) -> void:
+	if not move_camera_enabled:
+		return
+		
+	if InputManager.input_mode != InputManager.inputMode.MOUSE:
+		return
+		
+	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		return
 		
 	var mouse_event = event as InputEventMouseMotion
 	_camera_input_direction = mouse_event.screen_relative * mouse_sensitivity
 
+func _move_camera_joystick() -> void:
+	if not move_camera_enabled:
+		return
+		
+	_camera_input_direction = \
+		Input.get_vector("look_left","look_right","look_up","look_down")
+		
 func _control_camera(delta: float) -> void:
 	camera.rotation.x += (vertical_sign)*_camera_input_direction.y * delta
 	if camera.rotation.x < 1.1*lower_cam_clamp and has_neck_pain:

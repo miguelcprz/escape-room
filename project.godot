@@ -22,6 +22,7 @@ buses/default_bus_layout="uid://dqivcm64j8xgo"
 [autoload]
 
 MenuManager="*uid://bvctq0al2mmxl"
+InputManager="*uid://dtcc7n5g4h67f"
 
 [display]
 
@@ -73,6 +74,13 @@ forward={
 "location": 0,
 "echo": false,
 "script": null
+), Object(InputEventJoypadMotion,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"axis": 1,
+"axis_value": -1.0,
+"script": null
 )]
 }
 back={
@@ -110,6 +118,13 @@ back={
 "unicode": 0,
 "location": 0,
 "echo": false,
+"script": null
+), Object(InputEventJoypadMotion,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"axis": 1,
+"axis_value": 1.0,
 "script": null
 )]
 }
@@ -149,6 +164,13 @@ right={
 "location": 0,
 "echo": false,
 "script": null
+), Object(InputEventJoypadMotion,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"axis": 0,
+"axis_value": 1.0,
+"script": null
 )]
 }
 left={
@@ -186,6 +208,13 @@ left={
 "unicode": 0,
 "location": 0,
 "echo": false,
+"script": null
+), Object(InputEventJoypadMotion,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"axis": 0,
+"axis_value": -1.0,
 "script": null
 )]
 }
@@ -226,6 +255,14 @@ interact={
 "pressed": true,
 "double_click": false,
 "script": null
+), Object(InputEventJoypadButton,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"button_index": 0,
+"pressure": 0.0,
+"pressed": false,
+"script": null
 )]
 }
 cancel={
@@ -265,6 +302,14 @@ cancel={
 "pressed": true,
 "double_click": false,
 "script": null
+), Object(InputEventJoypadButton,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"button_index": 1,
+"pressure": 0.0,
+"pressed": false,
+"script": null
 )]
 }
 pause={
@@ -285,6 +330,14 @@ pause={
 "unicode": 0,
 "location": 0,
 "echo": false,
+"script": null
+), Object(InputEventJoypadButton,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"button_index": 6,
+"pressure": 0.0,
+"pressed": false,
 "script": null
 )]
 }
@@ -310,6 +363,26 @@ LMB={
 "script": null
 )]
 }
+look_left={
+"deadzone": 0.2,
+"events": []
+}
+look_right={
+"deadzone": 0.2,
+"events": []
+}
+look_up={
+"deadzone": 0.2,
+"events": []
+}
+look_down={
+"deadzone": 0.2,
+"events": []
+}
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
 
 [layer_names]
 

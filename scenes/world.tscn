@@ -75,6 +75,7 @@
 [ext_resource type="Script" uid="uid://cdp6ueymo01i" path="res://ui/crosshair.gd" id="34_gw1vw"]
 [ext_resource type="Texture2D" uid="uid://c3u8q0idt2dhg" path="res://models/caban/cabin_rough_plank_texture.png" id="34_pf35h"]
 [ext_resource type="Script" uid="uid://c5wh7bcimjm8x" path="res://interactables/drawer_cab_body.gd" id="34_x2olw"]
+[ext_resource type="Script" uid="uid://csk4ww02gvr8x" path="res://ui/controls.gd" id="35_6od3t"]
 [ext_resource type="Texture2D" uid="uid://chxgoj0go4hxn" path="res://models/caban/cabin_roof_texture.png" id="35_iexy4"]
 [ext_resource type="Script" uid="uid://dy701232qrvdm" path="res://ui/gift_count.gd" id="36_fnm1x"]
 [ext_resource type="Script" uid="uid://dh0ehgsa6is5b" path="res://interactables/drawer_cab_right_door.gd" id="36_x2olw"]
@@ -91,8 +92,12 @@
 [ext_resource type="Texture2D" uid="uid://7ngyqjtenrei" path="res://models/caban/videogame_atari_texture.png" id="40_rga7q"]
 [ext_resource type="Script" uid="uid://b5555p6efq8ot" path="res://ui/items_icons/cabinets_clue_icon.gd" id="40_xiw03"]
 [ext_resource type="Script" uid="uid://4uo1lami78r0" path="res://interactables/rolled_cabinet_code.gd" id="41_hi6a0"]
+[ext_resource type="Script" uid="uid://itpos5jftcdw" path="res://ui/virtual_controller.gd" id="44_8bem1"]
 [ext_resource type="Script" uid="uid://d2pdung01jmee" path="res://interactables/videogame.gd" id="44_eo1xk"]
+[ext_resource type="Texture2D" uid="uid://nboxlekdhwhy" path="res://ui/cancel_icon.png" id="44_mslh2"]
+[ext_resource type="Texture2D" uid="uid://dcthlrrpewit4" path="res://ui/interact_icon.png" id="45_8bem1"]
 [ext_resource type="AudioStream" uid="uid://c7cturvqfi87h" path="res://audio/selection_wheel.wav" id="45_qaasp"]
+[ext_resource type="Texture2D" uid="uid://bgesjndqnun2w" path="res://ui/menu_icon.png" id="46_6od3t"]
 [ext_resource type="Script" uid="uid://h2bmwiqx0fol" path="res://interactables/videogame_controller.gd" id="47_4wdv8"]
 [ext_resource type="AudioStream" uid="uid://ugq25jlo0aki" path="res://audio/rug_roll.mp3" id="49_kcpaj"]
 [ext_resource type="PackedScene" uid="uid://bm8cjntuia3l7" path="res://models/pinetree.glb" id="54_5hglh"]
@@ -473,6 +478,20 @@ tracks/11/keys = {
 "values": [{
 "args": [&"highlight_controls", -1, 1.0, false],
 "method": &"play"
+}]
+}
+tracks/12/type = "method"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("../UILayer/UI/VirtualController")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(20),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"show_phone_buttons"
 }]
 }
 
@@ -6507,6 +6526,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 texture = ExtResource("5_iexy4")
 
 [node name="PainAnim" type="AnimationPlayer" parent="UILayer/PainVignette" unique_id=395281930]
@@ -6519,7 +6539,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
+mouse_filter = 1
 
 [node name="Blackout" type="ColorRect" parent="UILayer/UI" unique_id=368239764]
 visible = false
@@ -6529,6 +6549,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
 [node name="Controls" type="RichTextLabel" parent="UILayer/UI" unique_id=1989642393]
@@ -6545,6 +6566,7 @@ bbcode_enabled = true
 text = "menu (Enter)
 interagir  [img=15]uid://b6ug8d8002d5w[/img] / E
 cancelar  [img=15]uid://du6i2s80h05ww[/img] / Q"
+script = ExtResource("35_6od3t")
 
 [node name="ControlsHighlightAnim" type="AnimationPlayer" parent="UILayer/UI/Controls" unique_id=425772725]
 libraries/ = SubResource("AnimationLibrary_0fl76")
@@ -6638,6 +6660,58 @@ label_settings = SubResource("LabelSettings_iexy4")
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="VirtualController" type="VBoxContainer" parent="UILayer/UI" unique_id=1310294611]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -300.0
+grow_horizontal = 2
+grow_vertical = 0
+script = ExtResource("44_8bem1")
+
+[node name="BButton" type="TouchScreenButton" parent="UILayer/UI/VirtualController" unique_id=767105943]
+position = Vector2(1648, -33)
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("44_mslh2")
+action = "cancel"
+
+[node name="AButton" type="TouchScreenButton" parent="UILayer/UI/VirtualController" unique_id=1535939157]
+position = Vector2(1584, 27)
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("45_8bem1")
+action = "interact"
+
+[node name="Menu" type="TouchScreenButton" parent="UILayer/UI/VirtualController" unique_id=584708591]
+position = Vector2(336, 9)
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("46_6od3t")
+action = "pause"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="UILayer/UI/VirtualController" unique_id=1229290583]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 332
+alignment = 1
+
+[node name="MoveJoy" type="VirtualJoystick" parent="UILayer/UI/VirtualController/HBoxContainer2" unique_id=1182430783]
+layout_mode = 2
+size_flags_horizontal = 3
+action_left = &"left"
+action_right = &"right"
+action_up = &"forward"
+action_down = &"back"
+
+[node name="LookJoy" type="VirtualJoystick" parent="UILayer/UI/VirtualController/HBoxContainer2" unique_id=562434155]
+layout_mode = 2
+size_flags_horizontal = 3
+action_left = &"look_left"
+action_right = &"look_right"
+action_up = &"look_up"
+action_down = &"look_down"
+
 [node name="ReliefVignette" type="TextureRect" parent="UILayer" unique_id=429320208]
 modulate = Color(1, 1, 1, 0)
 anchors_preset = 15
@@ -6645,6 +6719,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 texture = ExtResource("22_40xph")
 
 [node name="ReliefAnim" type="AnimationPlayer" parent="UILayer/ReliefVignette" unique_id=146245813]

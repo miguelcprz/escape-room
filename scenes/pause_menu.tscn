@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://cfthqt080ama4"]
 
 [ext_resource type="Script" uid="uid://5vlno5ajj0o7" path="res://scenes/pause_menu.gd" id="1_n87rw"]
+[ext_resource type="Script" uid="uid://d4b4qvg3n2k2s" path="res://ui/continue_label.gd" id="2_5d2l8"]
 [ext_resource type="PackedScene" uid="uid://rlbrbj3u3t2r" path="res://ui/volume_slider.tscn" id="2_myx47"]
+[ext_resource type="Texture2D" uid="uid://nboxlekdhwhy" path="res://ui/cancel_icon.png" id="4_7l7mv"]
 
 [node name="PauseMenu" type="Control" unique_id=756028545]
 process_mode = 3
@@ -44,6 +46,7 @@ theme_override_constants/separation = 98
 layout_mode = 2
 size_flags_horizontal = 4
 text = "continuar (Enter)"
+script = ExtResource("2_5d2l8")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=1803915505]
 layout_mode = 2
@@ -83,6 +86,12 @@ min_value = 0.01
 max_value = 1.0
 step = 0.01
 value = 0.01
+
+[node name="TouchScreenButton" type="TouchScreenButton" parent="." unique_id=1809720202]
+position = Vector2(686, 358)
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("4_7l7mv")
+action = "pause"
 
 [connection signal="pressed" from="PanelContainer/VBoxContainer/HBoxContainer/Values/InvertAxisCheckBox" to="." method="_on_invert_axis_check_box_pressed"]
 [connection signal="value_changed" from="PanelContainer/VBoxContainer/HBoxContainer/Values/MouseSensSlider" to="." method="_on_mouse_sens_slider_value_changed"]

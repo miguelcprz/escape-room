@@ -22,3 +22,6 @@ func _input(event: InputEvent) -> void:
 	
 	if event is InputEventJoypadButton or event is InputEventJoypadMotion:
 		input_mode = inputMode.JOYSTICK
+	
+	if event is InputEventScreenTouch:
+		input_mode = inputMode.PHONE
